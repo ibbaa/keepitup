@@ -352,7 +352,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(isEnabled()));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(isEnabled()));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(withText("")));
@@ -382,7 +382,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(isEnabled()));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(isEnabled()));
@@ -413,7 +413,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(withText("Authorization")));
@@ -444,7 +444,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(withText("Authorization")));
@@ -479,7 +479,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("123")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(withText("Authorization")));
@@ -506,7 +506,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(withText("Authorization")));
@@ -531,7 +531,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
@@ -540,7 +540,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         onView(withId(R.id.edittext_dialog_header_edit_value)).perform(performClickIgnoringVisibility());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
@@ -554,7 +554,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         Header header = dialog.getHeader();
         assertEquals(-1, header.getId());
@@ -574,7 +574,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         onView(withId(R.id.edittext_dialog_header_edit_name)).check(matches(not(isFocusable())));
         onView(withId(R.id.edittext_dialog_header_edit_value)).check(matches(not(isFocusable())));
@@ -585,7 +585,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         onView(withId(R.id.edittext_dialog_header_edit_value)).perform(performClickIgnoringVisibility());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
@@ -599,7 +599,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).check(matches(isChecked()));
         HeaderEditDialog dialog = getDialog();
         Header header = dialog.getHeader();
@@ -800,7 +800,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("üser"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("pässwörd€"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         Header header = dialog.getHeader();
         assertEquals(HeaderType.BASICAUTH, header.getHeaderType());
@@ -859,7 +859,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -878,7 +878,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         rotateScreen(activityScenario);
@@ -899,7 +899,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -913,7 +913,7 @@ public class HeaderEditDialogTest extends BaseUITest {
         onView(withId(R.id.checkbox_dialog_header_edit_basic_auth)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         onView(isRoot()).perform(waitFor(500));

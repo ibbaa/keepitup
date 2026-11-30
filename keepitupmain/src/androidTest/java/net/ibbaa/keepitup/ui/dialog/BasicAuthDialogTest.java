@@ -60,7 +60,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_basic_auth_title)).check(matches(withText("Basic authentication")));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("")));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         assertEquals("", dialog.getUsername());
         assertEquals("", dialog.getPassword());
         assertEquals(":", dialog.getUsernameAndPassword());
@@ -79,7 +79,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("")));
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         assertEquals("", dialog.getUsername());
         assertEquals("", dialog.getPassword());
         assertEquals(":", dialog.getUsernameAndPassword());
@@ -100,7 +100,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("123")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("abc", dialog.getUsername());
         assertEquals("123", dialog.getPassword());
@@ -120,7 +120,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123"));
         rotateScreen(activityScenario);
         BasicAuthDialog dialog = getDialog();
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("abc", dialog.getUsername());
         assertEquals("123", dialog.getPassword());
@@ -136,7 +136,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc:abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textErrorColor)));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -153,7 +153,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textColor)));
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -162,13 +162,13 @@ public class BasicAuthDialogTest extends BaseUITest {
         activityScenario = launchSettingsInputActivity(GlobalSettingsActivity.class, getBypassSystemSAFBundle());
         BasicAuthDialog dialog = openBasicAuthDialog();
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc:abc"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText(""));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("", dialog.getUsername());
         assertEquals("", dialog.getPassword());
@@ -183,7 +183,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc\tdef"));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("123\t456"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
@@ -193,7 +193,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("äbc"));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("pässwörd€"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("äbc", dialog.getUsername());
         assertEquals("pässwörd€", dialog.getPassword());
@@ -206,7 +206,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         activityScenario = launchSettingsInputActivity(GlobalSettingsActivity.class, getBypassSystemSAFBundle());
         openBasicAuthDialog();
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc:abc"));
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
@@ -216,7 +216,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("abc"));
         rotateScreen(activityScenario);
         BasicAuthDialog dialog = getDialog();
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("abc", dialog.getUsername());
         assertEquals("abc", dialog.getPassword());
@@ -234,7 +234,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(false)));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -252,7 +252,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -262,19 +262,19 @@ public class BasicAuthDialogTest extends BaseUITest {
         openBasicAuthDialog("abc:123");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         openBasicAuthDialog("");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         openBasicAuthDialog(":abc");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         openBasicAuthDialog("abc:");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -284,21 +284,21 @@ public class BasicAuthDialogTest extends BaseUITest {
         openBasicAuthDialog("abc:123");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         openBasicAuthDialog("");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         openBasicAuthDialog(":abc");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         openBasicAuthDialog("abc:");
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("abc")));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText(StringUtil.getSecretPlaceholder())));
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -332,7 +332,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(true)));
         BasicAuthDialog dialog = getDialog();
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("abc", dialog.getUsername());
         assertEquals("456", dialog.getPassword());
@@ -349,7 +349,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         BasicAuthDialog dialog = getDialog();
-        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         assertEquals("abc", dialog.getUsername());
         assertEquals("", dialog.getPassword());
@@ -387,7 +387,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withText("aaa")));
         assertTrue(clipboardManager.hasData());
         assertEquals("aaa", clipboardManager.getData());
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -424,7 +424,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         assertTrue(clipboardManager.hasData());
         assertEquals("aaa", clipboardManager.getData());
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_basic_auth_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
