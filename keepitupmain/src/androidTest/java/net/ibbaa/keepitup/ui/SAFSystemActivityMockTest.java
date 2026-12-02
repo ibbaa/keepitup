@@ -311,7 +311,7 @@ public class SAFSystemActivityMockTest extends BaseUITest {
         onView(withId(R.id.textview_activity_system_allow_arbitrary_file_location_on_off)).check(matches(withText("yes")));
         onView(withId(R.id.textview_activity_system_config_import_folder)).perform(click());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(storagePermissionManager.getOpenFilePermissions().contains("/Test/test.json"));
         assertTrue(storagePermissionManager.getFolderPermissions().contains("/Test"));
         activityScenario.close();
@@ -333,7 +333,7 @@ public class SAFSystemActivityMockTest extends BaseUITest {
         onView(withId(R.id.textview_activity_system_allow_arbitrary_file_location_on_off)).check(matches(withText("yes")));
         onView(withId(R.id.textview_activity_system_config_reset_label)).perform(click());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("This will delete all network tasks and log entries, reset the configuration to default settings and cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(storagePermissionManager.getFolderPermissions().isEmpty());
         activityScenario.close();
     }
@@ -525,7 +525,7 @@ public class SAFSystemActivityMockTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_allow_arbitrary_file_location)).perform(click());
         onView(withId(R.id.textview_activity_system_allow_arbitrary_file_location_on_off)).check(matches(withText("yes")));
         onView(withId(R.id.textview_activity_system_config_import_folder)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getLogDAO().readAllLogs().isEmpty());
         assertFalse(getIntervalDAO().readAllIntervals().isEmpty());

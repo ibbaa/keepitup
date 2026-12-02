@@ -17,7 +17,6 @@
 package net.ibbaa.keepitup.ui.dialog;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -61,7 +60,7 @@ public class ConfirmDialogTest extends BaseUITest {
         openConfirmDialog();
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Message")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(not(isDisplayed())));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -75,7 +74,7 @@ public class ConfirmDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Message")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(not(isDisplayed())));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -83,7 +82,7 @@ public class ConfirmDialogTest extends BaseUITest {
         openConfirmDialogWithDescription();
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Message")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("Description")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -97,7 +96,7 @@ public class ConfirmDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Message")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("Description")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
     }
 
     @SuppressWarnings({"UnusedReturnValue"})

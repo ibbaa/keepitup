@@ -259,8 +259,7 @@ public class HeadersDialog extends DialogFragmentBase implements HeaderEditSuppo
             } else {
                 Log.e(HeadersDialog.class.getName(), ConfirmDialog.class.getSimpleName() + " arguments do not contain deletePosition key " + confirmDialog.getPositionKey());
             }
-        }
-        if (ConfirmDialog.Type.RESTOREHEADER.equals(type)) {
+        } else if (ConfirmDialog.Type.RESTOREHEADER.equals(type)) {
             HeaderSyncHandler syncHandler = new HeaderSyncHandler(requireContext());
             getAdapter().replaceItems(syncHandler.getGlobalHeadersCopyForNetworkTask(getNetworkTaskId()));
             getAdapter().notifyDataSetChanged();

@@ -254,7 +254,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).perform(click());
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -310,7 +310,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
@@ -340,7 +340,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
@@ -368,7 +368,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("No intervals defined")));
@@ -394,7 +394,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         onView(withRecyclerView(R.id.listview_dialog_suspension_intervals_intervals).atPosition(0)).perform(ViewActions.swipeRight());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("No intervals defined")));
@@ -420,7 +420,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("No intervals defined")));
@@ -451,7 +451,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         rotateScreen(activityScenario);
         assertEquals(1, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(0)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("No intervals defined")));
@@ -488,7 +488,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(2)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(2)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -499,7 +499,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertEquals(2, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -535,7 +535,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(2)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(2)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -546,7 +546,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertEquals(2, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(1)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -581,7 +581,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(2)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(2)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
@@ -594,7 +594,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertEquals(2, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(1)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -629,7 +629,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
         assertTrue(getInterval3().isEqual(getDialog().getAdapter().getAllItems().get(2)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(2)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
@@ -642,7 +642,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         assertEquals(2, getDialog().getAdapter().getAllItems().size());
         assertTrue(getInterval2().isEqual(getDialog().getAdapter().getAllItems().get(0)));
         assertTrue(getInterval1().isEqual(getDialog().getAdapter().getAllItems().get(1)));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval_no_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
@@ -741,7 +741,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("Start: 23:00 End: 05:00")));
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_suspension_intervals_interval_add)).perform(click());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("Start")));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_hour)).check(matches(withValue(22)));
@@ -781,7 +781,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("Start: 23:00 End: 05:00")));
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_suspension_intervals_interval_add)).perform(click());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("Start")));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_hour)).check(matches(withValue(22)));
@@ -2471,7 +2471,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 3))).check(matches(withText("Start: 22:15 End: 23:59")));
         assertEquals(4, getDialog().getAdapter().getAllItems().size());
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 1))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(3)));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("Start: 01:01 End: 02:02")));
@@ -2481,7 +2481,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 2))).check(matches(withText("Start: 22:15 End: 23:59")));
         assertEquals(3, getDialog().getAdapter().getAllItems().size());
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 1))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(2)));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("Start: 01:01 End: 02:02")));
@@ -2489,7 +2489,7 @@ public class SuspensionIntervalsDialogTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 1))).check(matches(withText("Start: 22:15 End: 23:59")));
         assertEquals(2, getDialog().getAdapter().getAllItems().size());
         onView(allOf(withId(R.id.imageview_list_item_suspension_interval_delete), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.listview_dialog_suspension_intervals_intervals)).check(matches(withListSize(1)));
         onView(allOf(withId(R.id.cardview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(isDisplayed()));
         onView(allOf(withId(R.id.textview_list_item_suspension_interval), withChildDescendantAtPosition(withId(R.id.listview_dialog_suspension_intervals_intervals), 0))).check(matches(withText("Start: 22:15 End: 23:59")));

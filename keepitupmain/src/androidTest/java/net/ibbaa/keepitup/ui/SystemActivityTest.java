@@ -22,7 +22,6 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
@@ -221,7 +220,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertTrue(storagePermissionManager.hasAnyPersistentPermission(null));
         assertFalse(alarmManager.wasCancelAlarmCalled());
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
@@ -372,7 +371,7 @@ public class SystemActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         ((SystemActivity) getActivity(activityScenario)).injectNetworkTaskProcessServiceScheduler(getNetworkTaskProcessServiceScheduler());
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertFalse(alarmManager.wasCancelAlarmCalled());
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getSchedulerIdHistoryDAO().readAllSchedulerIds().isEmpty());
@@ -519,7 +518,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(alarmManager.wasCancelAlarmCalled());
         assertFalse(storagePermissionManager.hasAnyPersistentPermission(null));
         assertTrue(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
@@ -676,7 +675,7 @@ public class SystemActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         ((SystemActivity) getActivity(activityScenario)).injectNetworkTaskProcessServiceScheduler(getNetworkTaskProcessServiceScheduler());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(alarmManager.wasCancelAlarmCalled());
         assertTrue(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertTrue(getSchedulerIdHistoryDAO().readAllSchedulerIds().isEmpty());
@@ -831,7 +830,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(alarmManager.wasCancelAlarmCalled());
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_general_message_ok)).perform(click());
@@ -983,7 +982,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(alarmManager.wasCancelAlarmCalled());
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(isDisplayed()));
         rotateScreen(activityScenario);
@@ -3000,9 +2999,9 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(click());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
@@ -3312,9 +3311,9 @@ public class SystemActivityTest extends BaseUITest {
         onView(allOf(withText("Network task 1"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Authorization (header)"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_credential_info_ok)).perform(click());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
@@ -3540,9 +3539,9 @@ public class SystemActivityTest extends BaseUITest {
         onView(allOf(withText("Network task 2"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("SNMP authentication"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_credential_info_ok)).perform(click());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("config")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
@@ -3647,9 +3646,9 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.cardview_activity_system_config_export)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(click());
         rotateScreen(activityScenario);
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
@@ -3962,9 +3961,9 @@ public class SystemActivityTest extends BaseUITest {
         onView(allOf(withText("Authorization (header)"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_credential_info_ok)).perform(click());
         rotateScreen(activityScenario);
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
@@ -4259,16 +4258,16 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(click());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         File folder = getFileManager().getExternalDirectory("folderExport", 0);
         assertTrue(new File(folder, "keepitup_config.json").createNewFile());
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The specified file exists and will be overwritten.")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_file_choose_cancel)).perform(click());
         FileInputStream inputStream = new FileInputStream(new File(folder, "keepitup_config.json"));
@@ -4446,7 +4445,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The specified file exists and will be overwritten.")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_file_choose_cancel)).perform(click());
         FileInputStream inputStream = new FileInputStream(new File(folder, "keepitup_config.json"));
@@ -4617,7 +4616,7 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(new File(folder, "keepitup_config.json").createNewFile());
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The specified file exists and will be overwritten.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         FileInputStream inputStream = new FileInputStream(new File(folder, "keepitup_config.json"));
         String fileContent = StreamUtil.inputStreamToString(inputStream, StandardCharsets.UTF_8);
@@ -4908,10 +4907,10 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_system_file_dump_enabled)).perform(click());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_export)).perform(click());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(replaceText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(replaceText("12345678"), closeSoftKeyboard());
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderExport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
         File folder = getFileManager().getExternalDirectory("folderExport", 0);
@@ -4924,7 +4923,7 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(new File(folder, "keepitup_config.json").createNewFile());
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The specified file exists and will be overwritten.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         FileInputStream inputStream = new FileInputStream(new File(folder, "keepitup_config.json"));
         String fileContent = StreamUtil.inputStreamToString(inputStream, StandardCharsets.UTF_8);
@@ -5974,7 +5973,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertFalse(alarmManager.wasCancelAlarmCalled());
         assertTrue(storagePermissionManager.hasAnyPersistentPermission(null));
         assertTrue(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
@@ -6144,7 +6143,7 @@ public class SystemActivityTest extends BaseUITest {
         resetGlobalHeaderHandler();
         getPreferenceManager().removeAllPreferences();
         getNoBackupPreferenceManager().removeAllPreferences();
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertTrue(storagePermissionManager.hasAnyPersistentPermission(null));
         assertFalse(alarmManager.wasCancelAlarmCalled());
         assertTrue(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
@@ -6325,7 +6324,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getLogDAO().readAllLogs().isEmpty());
@@ -6564,7 +6563,7 @@ public class SystemActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getLogDAO().readAllLogs().isEmpty());
@@ -6804,8 +6803,8 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
         onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.edittext_dialog_password_input_password)).perform(typeText("password"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("password"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getLogDAO().readAllLogs().isEmpty());
@@ -7047,9 +7046,9 @@ public class SystemActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
-        onView(withId(R.id.edittext_dialog_password_input_password)).perform(typeText("password"), closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
+        onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("password"), closeSoftKeyboard());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         waitUntilAllDialogsClosed(activityScenario);
         assertFalse(getNetworkTaskDAO().readAllNetworkTasks().isEmpty());
         assertFalse(getLogDAO().readAllLogs().isEmpty());
@@ -7196,7 +7195,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("The import will overwrite all existing network tasks, log entries and the configuration. This cannot be undone.")));
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertFalse(getTimeBasedSuspensionScheduler().isRunning());
         assertEquals(1, getIntervalDAO().readAllIntervals().size());
         assertEquals(1, getTimeBasedSuspensionScheduler().getIntervals().size());
@@ -7289,7 +7288,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderImport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(isDisplayed()));
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(withText("An error occurred importing the configuration. Some settings may have been imported.")));
         onView(withId(R.id.imageview_dialog_general_message_ok)).perform(click());
@@ -7441,7 +7440,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderImport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(isDisplayed()));
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(withText("Version mismatch. The imported file has been created with a newer version. Import not possible.")));
         onView(withId(R.id.imageview_dialog_general_message_ok)).perform(click());
@@ -7593,7 +7592,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folderImport")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_general_message_message)).check(matches(isDisplayed()));
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
@@ -7689,7 +7688,7 @@ public class SystemActivityTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("config")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("test.json"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         assertTrue(alarmManager.wasCancelAlarmCalled());
         activityScenario.close();
     }
@@ -8008,7 +8007,7 @@ public class SystemActivityTest extends BaseUITest {
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Open app settings?")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("To allow local network access, open Permissions in the app settings, select Nearby devices and choose Allow.")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.textview_activity_system_local_network_enabled)).check(matches(withText("Disallowed (click to allow)")));
         activityScenario.close();
@@ -8032,7 +8031,7 @@ public class SystemActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(withId(R.id.textview_dialog_confirm_message)).check(matches(withText("Open app settings?")));
         onView(withId(R.id.textview_dialog_confirm_description)).check(matches(withText("To allow local network access, open Permissions in the app settings, select Nearby devices and choose Allow.")));
-        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         activityScenario.close();
     }
@@ -8428,7 +8427,7 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(preferenceManager.getPreferenceAlarmInfoShown());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(scrollTo());
         onView(withId(R.id.cardview_activity_system_config_reset)).perform(click());
-        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_confirm_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.switch_activity_system_alarm_on_high_prio)).check(matches(isNotChecked()));
         assertFalse(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertFalse(preferenceManager.getPreferenceAlarmInfoShown());
