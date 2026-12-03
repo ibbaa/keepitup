@@ -626,14 +626,20 @@ public abstract class BaseUITest {
     private static void waitUntilWindowSettled(UiController uiController, View view) {
         View rootView = view.getRootView();
         long start = SystemClock.uptimeMillis();
+        long quietSince = start;
+        long lastDrawingTime = rootView.getDrawingTime();
         String lastGeometry = getWindowGeometry(rootView);
         while (SystemClock.uptimeMillis() - start < WINDOW_SETTLE_TIMEOUT) {
             uiController.loopMainThreadUntilIdle();
+            long now = SystemClock.uptimeMillis();
+            long drawingTime = rootView.getDrawingTime();
             String geometry = getWindowGeometry(rootView);
-            long sinceLastDraw = SystemClock.uptimeMillis() - rootView.getDrawingTime();
-            if (rootView.hasWindowFocus() && geometry.equals(lastGeometry) && sinceLastDraw >= WINDOW_SETTLE_TIME) {
+            if (!rootView.hasWindowFocus() || drawingTime != lastDrawingTime || !geometry.equals(lastGeometry)) {
+                quietSince = now;
+            } else if (now - quietSince >= WINDOW_SETTLE_TIME) {
                 return;
             }
+            lastDrawingTime = drawingTime;
             lastGeometry = geometry;
             uiController.loopMainThreadForAtLeast(WINDOW_SETTLE_POLL_INTERVAL);
         }
