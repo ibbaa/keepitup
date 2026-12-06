@@ -29,9 +29,11 @@ ENV KEEPITUP_KEY_PASS=$KEEPITUP_KEY_PASS
 
 
 ARG JDK_VERSION=21
-# https://developer.android.com/studio#command-line-tools-only
-ARG ANDROID_SDK_VERSION=15859902
-ARG BUILD_TOOLS_VERSION=36.1.0
+# curl -s https://dl.google.com/android/repository/repository2-3.xml | grep -A15 'cmdline-tools;latest' | grep -o 'commandlinetools-linux-[0-9]*'
+ARG ANDROID_SDK_VERSION=17093898
+# curl -s https://dl.google.com/android/repository/repository2-3.xml | grep -o 'path="build-tools;[^"]*"' | head -5
+# used only for signing, Gradle uses its own build tools version
+ARG BUILD_TOOLS_VERSION=37.0.0
 
 ENV JAVA_HOME /usr/lib/jvm/java-${JDK_VERSION}-openjdk-amd64
 ENV ANDROID_HOME /opt/android-sdk
