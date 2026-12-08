@@ -2296,7 +2296,7 @@ public class FileChooseDialogFolderModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/test2/test2")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("test2/test2")));
         assertEquals("test2/test2", dialog.getFolder());
@@ -2354,7 +2354,7 @@ public class FileChooseDialogFolderModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/test2/test2")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("test2/test2")));
         assertEquals("test2/test2", getDialog().getFolder());
@@ -2604,7 +2604,7 @@ public class FileChooseDialogFolderModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         assertEquals("folder1/folder1_folder1", dialog.getFolder());
         assertEquals("folder1/folder1_folder1", clipboardManager.getData());
         onView(withId(R.id.listview_dialog_file_choose_file_entries)).check(matches(withListSize(4)));
@@ -2654,7 +2654,7 @@ public class FileChooseDialogFolderModeTest extends BaseUITest {
         deleteLogFolder();
         clipboardManager = prepareMockClipboardManager(getDialog());
         clipboardManager.putData("test2/test2");
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         assertEquals("folder1/folder1_folder1", dialog.getFolder());
         assertEquals("folder1/folder1_folder1", clipboardManager.getData());
         onView(withId(R.id.listview_dialog_file_choose_file_entries)).check(matches(withListSize(4)));

@@ -17,7 +17,6 @@
 package net.ibbaa.keepitup.ui.dialog;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -74,16 +73,16 @@ public class ContextOptionsDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
         openContextOptionDialog(Collections.singletonList(ContextOption.COPY.name()));
         onView(withId(R.id.listview_dialog_context_options)).check(matches(withListSize(1)));
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
         openContextOptionDialog(Collections.emptyList());
         onView(withId(R.id.listview_dialog_context_options)).check(matches(withListSize(0)));
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -103,7 +102,7 @@ public class ContextOptionsDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -117,14 +116,14 @@ public class ContextOptionsDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
     public void testCancel() {
         TestContextOptionsDialog contextOptionsDialog = openTestContextOptionDialog(Arrays.asList(ContextOption.COPY.name(), ContextOption.PASTE.name()));
         onView(withId(R.id.listview_dialog_context_options)).check(matches(withListSize(2)));
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
         TestContextOptionsSupport testContextOptionsSupport = (TestContextOptionsSupport) contextOptionsDialog.getContextOptionsSupport();
         assertFalse(testContextOptionsSupport.wasOnContextOptionsDialogEntryClickedCalled());
     }
@@ -133,30 +132,30 @@ public class ContextOptionsDialogTest extends BaseUITest {
     public void testOptionClicked() {
         TestContextOptionsDialog contextOptionsDialog = openTestContextOptionDialog(Arrays.asList(ContextOption.COPY.name(), ContextOption.PASTE.name()));
         onView(withId(R.id.listview_dialog_context_options)).check(matches(withListSize(2)));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         TestContextOptionsSupport testContextOptionsSupport = (TestContextOptionsSupport) contextOptionsDialog.getContextOptionsSupport();
         assertTrue(testContextOptionsSupport.wasOnContextOptionsDialogEntryClickedCalled());
         TestContextOptionsSupport.OnContextOptionsDialogEntryClickedCall call = testContextOptionsSupport.getOnContextOptionsDialogEntryClickedCalls().get(0);
         assertEquals(1, call.sourceResourceId());
         assertEquals(ContextOption.COPY, call.option());
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
         testContextOptionsSupport.reset();
         contextOptionsDialog = openTestContextOptionDialog(Arrays.asList(ContextOption.COPY.name(), ContextOption.PASTE.name()));
         testContextOptionsSupport = (TestContextOptionsSupport) contextOptionsDialog.getContextOptionsSupport();
         onView(withId(R.id.listview_dialog_context_options)).check(matches(withListSize(2)));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         assertTrue(testContextOptionsSupport.wasOnContextOptionsDialogEntryClickedCalled());
         call = testContextOptionsSupport.getOnContextOptionsDialogEntryClickedCalls().get(0);
         assertEquals(1, call.sourceResourceId());
         assertEquals(ContextOption.PASTE, call.option());
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
     public void testOptionClickedTwoOptionsScreenRotation() {
         openTestContextOptionDialog(Arrays.asList(ContextOption.COPY.name(), ContextOption.PASTE.name()));
         rotateScreen(activityScenario);
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         TestContextOptionsDialog contextOptionsDialog = getDialog();
         TestContextOptionsSupport testContextOptionsSupport = (TestContextOptionsSupport) contextOptionsDialog.getContextOptionsSupport();
         assertTrue(testContextOptionsSupport.wasOnContextOptionsDialogEntryClickedCalled());
@@ -164,7 +163,7 @@ public class ContextOptionsDialogTest extends BaseUITest {
         assertEquals(1, call.sourceResourceId());
         assertEquals(ContextOption.COPY, call.option());
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -172,14 +171,14 @@ public class ContextOptionsDialogTest extends BaseUITest {
         openTestContextOptionDialog(Collections.singletonList(ContextOption.PASTE.name()));
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         TestContextOptionsDialog contextOptionsDialog = getDialog();
         TestContextOptionsSupport testContextOptionsSupport = (TestContextOptionsSupport) contextOptionsDialog.getContextOptionsSupport();
         assertTrue(testContextOptionsSupport.wasOnContextOptionsDialogEntryClickedCalled());
         TestContextOptionsSupport.OnContextOptionsDialogEntryClickedCall call = testContextOptionsSupport.getOnContextOptionsDialogEntryClickedCalls().get(0);
         assertEquals(1, call.sourceResourceId());
         assertEquals(ContextOption.PASTE, call.option());
-        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_context_options_cancel)).perform(clickAfterWindowSettled());
     }
 
     @SuppressWarnings({"UnusedReturnValue"})

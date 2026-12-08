@@ -2764,7 +2764,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -2822,7 +2822,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -2877,7 +2877,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -2890,7 +2890,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("file3")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -2948,7 +2948,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -2960,7 +2960,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_context_options_title)).check(matches(withText("Text options")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("file3")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3598,7 +3598,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/folder2/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folder2")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3651,7 +3651,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/folder1/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folder1")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3701,7 +3701,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/folder2/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folder2")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3715,7 +3715,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("file3")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3768,7 +3768,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/folder2/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("folder2")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));
@@ -3780,7 +3780,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 0))).check(matches(withText("Copy")));
         onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).check(matches(withText("Paste")));
         onView(withId(R.id.imageview_dialog_context_options_cancel)).check(matches(isDisplayed()));
-        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(click());
+        onView(allOf(withId(R.id.textview_list_item_context_option_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_context_options), 1))).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_file_choose_absolute)).check(matches(withText(root + "/file3/file3")));
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("file3")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("file3")));

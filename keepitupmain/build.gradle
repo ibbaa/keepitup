@@ -87,7 +87,7 @@ configurations.configureEach {
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation(platform('org.jetbrains.kotlin:kotlin-bom:2.4.21'))
+    implementation(platform('org.jetbrains.kotlin:kotlin-bom:2.5.0'))
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'androidx.tracing:tracing:2.0.5'
