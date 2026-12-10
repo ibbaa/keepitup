@@ -402,7 +402,7 @@ public class CertificateSettingsDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Expiry days"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).perform(replaceText("30"));
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
@@ -420,7 +420,7 @@ public class CertificateSettingsDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Expiry days"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).perform(replaceText("30"));
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
@@ -470,7 +470,7 @@ public class CertificateSettingsDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).perform(replaceText("0"));
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).perform(replaceText("30"));
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());

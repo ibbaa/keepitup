@@ -341,7 +341,7 @@ public class SNMPDefaultsDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("SNMP port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_defaults_snmp_port)).perform(replaceText("161"));
         onView(withId(R.id.imageview_dialog_snmp_defaults_ok)).perform(click());
@@ -359,7 +359,7 @@ public class SNMPDefaultsDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("SNMP port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_defaults_snmp_port)).perform(replaceText("161"));
         onView(withId(R.id.imageview_dialog_snmp_defaults_ok)).perform(scrollTo(), click());

@@ -663,7 +663,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(allOf(withText("No valid host or IP address"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Host / URL"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid URL"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
@@ -671,7 +671,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Host / URL"), withGridLayoutPosition(2, 0))).check(doesNotExist());
         onView(allOf(withText("No value specified"), withGridLayoutPosition(2, 1))).check(doesNotExist());
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_address)).check(matches(withText("192.168.178.1")));
         onView(withId(R.id.textview_activity_defaults_address)).perform(click());
@@ -2341,7 +2341,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(allOf(withId(R.id.cardview_list_item_header), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 0))).perform(click());
         onView(withId(R.id.edittext_dialog_header_edit_name)).perform(performClickIgnoringVisibility());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("xyz"));
-        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(typeText("123"));
+        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(clickAfterWindowSettled(), typeText("123"));
         onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         onView(allOf(withId(R.id.textview_list_item_header_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 0))).check(matches(withText("Authorization")));
@@ -2498,19 +2498,19 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("70000"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 65535"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_port)).check(matches(withText("22")));
         onView(withId(R.id.textview_activity_defaults_port)).perform(click());
@@ -2604,13 +2604,13 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_snmp_defaults_ok)).perform(click());
         onView(allOf(withText("SNMP port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 65535"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_snmp_defaults_snmp_port)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_snmp_defaults_snmp_port)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_snmp_defaults_ok)).perform(click());
         onView(allOf(withText("SNMP port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_snmp_defaults_cancel)).perform(click());
         PreferenceManager preferenceManager = getPreferenceManager();
         assertEquals(161, preferenceManager.getPreferenceSNMPPort());
@@ -2688,13 +2688,13 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
         onView(allOf(withText("Expiry days"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 3650"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_certificate_settings_expiry_days)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_certificate_settings_ok)).perform(click());
         onView(allOf(withText("Expiry days"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_certificate_settings_cancel)).perform(click());
         PreferenceManager preferenceManager = getPreferenceManager();
         assertEquals(30, preferenceManager.getPreferenceFailureOnCertificateExpiryDays());
@@ -2771,19 +2771,19 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Interval"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("0"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Interval"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 1"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Interval"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_interval)).check(matches(withText("15")));
         onView(withId(R.id.textview_activity_defaults_interval)).perform(click());
@@ -2855,19 +2855,19 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("0"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 1"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_ping_count)).check(matches(withText("3")));
         onView(withId(R.id.textview_activity_defaults_ping_count)).perform(click());
@@ -2876,7 +2876,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 10"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("5"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
@@ -2945,19 +2945,19 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping package size"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("-1"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping package size"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 0"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping package size"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_ping_package_size)).check(matches(withText("56")));
         onView(withId(R.id.textview_activity_defaults_ping_package_size)).perform(click());
@@ -2966,7 +2966,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Ping package size"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 65527"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("5"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
@@ -3035,19 +3035,19 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Connect count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("0"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Connect count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 1"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText(""));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Connect count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         onView(withId(R.id.textview_activity_defaults_connect_count)).check(matches(withText("1")));
         onView(withId(R.id.textview_activity_defaults_connect_count)).perform(click());
@@ -3056,7 +3056,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         onView(allOf(withText("Connect count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 10"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("5"));
         onView(withId(R.id.edittext_dialog_settings_input_value)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
@@ -3438,7 +3438,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Host / URL"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid host or IP address"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3474,7 +3474,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3510,7 +3510,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Interval"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: " + Integer.MAX_VALUE), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3546,7 +3546,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Ping count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3582,7 +3582,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Ping package size"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3618,7 +3618,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("Connect count"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Invalid format"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_settings_input_cancel)).perform(click());
         activityScenario.close();
     }
@@ -3674,7 +3674,7 @@ public class DefaultsActivityTest extends BaseUITest {
         rotateScreen(activityScenario);
         onView(allOf(withText("SNMP port"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum: 65535"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_snmp_defaults_cancel)).perform(click());
         activityScenario.close();
     }

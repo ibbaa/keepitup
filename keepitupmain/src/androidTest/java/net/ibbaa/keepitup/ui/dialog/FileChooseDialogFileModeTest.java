@@ -3998,7 +3998,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withText("Filename"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("file1"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         assertTrue(getActivity(activityScenario).getSupportFragmentManager().getFragments().isEmpty());
@@ -4018,7 +4018,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         deleteLogFolder();
         onView(allOf(withText("Filename"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         deleteLogFolder();
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("file1"));
@@ -4053,7 +4053,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withText("Filename"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid filename"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_file)).perform(replaceText("file1"));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
@@ -4075,7 +4075,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         deleteLogFolder();
         onView(allOf(withText("Filename"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid filename"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withTextColor(R.color.textErrorColor)));
         rotateScreen(activityScenario);
         deleteLogFolder();
@@ -4093,7 +4093,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withText("Folder"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid folder path"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).perform(replaceText("download"));
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         assertTrue(getActivity(activityScenario).getSupportFragmentManager().getFragments().isEmpty());
@@ -4106,7 +4106,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(withId(R.id.imageview_dialog_file_choose_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withText("Folder"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid folder path"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
     }
 
     @Test
@@ -4119,7 +4119,7 @@ public class FileChooseDialogFileModeTest extends BaseUITest {
         onView(allOf(withText("No valid folder path"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Filename"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No valid filename"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
     }
 
     private FileChooseDialog openFileChooseDialog(String folder, String file) {

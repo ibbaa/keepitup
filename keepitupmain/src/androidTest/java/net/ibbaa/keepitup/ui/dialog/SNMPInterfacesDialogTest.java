@@ -624,7 +624,7 @@ public class SNMPInterfacesDialogTest extends BaseUITest {
         showTestDialog(Collections.emptyList(), successResult(List.of(item1, item2), Map.of("1.3.6.1.2.1.2.2.1.2.1", getInterfaceInfo(24, 1, null), "1.3.6.1.2.1.2.2.1.2.3", getInterfaceInfo(24, 1, null))));
         onView(withId(R.id.imageview_dialog_snmp_interfaces_scan)).perform(click());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.cardview_dialog_snmp_interfaces_show_all)).check(matches(not(isDisplayed())));
         activityScenario.close();
     }
@@ -637,7 +637,7 @@ public class SNMPInterfacesDialogTest extends BaseUITest {
         showTestDialog(Collections.emptyList(), successResult(List.of(item1, item2), Map.of("1.3.6.1.2.1.2.2.1.2.1", getInterfaceInfo(24, 1, null), "1.3.6.1.2.1.2.2.1.2.3", getInterfaceInfo(24, 1, null))));
         onView(withId(R.id.imageview_dialog_snmp_interfaces_scan)).perform(click());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.cardview_dialog_snmp_interfaces_show_all)).check(matches(not(isDisplayed())));
         rotateScreen(activityScenario);
         onView(withId(R.id.cardview_dialog_snmp_interfaces_show_all)).check(matches(not(isDisplayed())));

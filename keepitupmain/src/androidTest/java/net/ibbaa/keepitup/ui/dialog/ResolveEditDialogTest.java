@@ -347,7 +347,7 @@ public class ResolveEditDialogTest extends BaseUITest {
         onView(allOf(withText("No valid host or IP address"), withGridLayoutPosition(3, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Connect-to port"), withGridLayoutPosition(4, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 0"), withGridLayoutPosition(4, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_resolve_edit_match_host)).perform(replaceText("match.host.com"));
         onView(withId(R.id.edittext_dialog_resolve_edit_match_port)).perform(replaceText("8080"));
@@ -378,7 +378,7 @@ public class ResolveEditDialogTest extends BaseUITest {
         onView(allOf(withText("No valid host or IP address"), withGridLayoutPosition(3, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Connect-to port"), withGridLayoutPosition(4, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Minimum: 0"), withGridLayoutPosition(4, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_resolve_edit_match_host)).perform(replaceText("match.host.com"));
         onView(withId(R.id.edittext_dialog_resolve_edit_match_port)).perform(replaceText("8080"));
@@ -401,7 +401,7 @@ public class ResolveEditDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Value"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("At least one value must be specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_resolve_edit_cancel)).perform(click());
         openResolveEditDialog(new Resolve(), true);
@@ -413,7 +413,7 @@ public class ResolveEditDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Value"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("At least one value must be specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_resolve_edit_cancel)).perform(click());
         activityScenario.close();
@@ -447,7 +447,7 @@ public class ResolveEditDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Value"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("At least one value must be specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_resolve_edit_connect_to_host)).perform(replaceText("connect.host.com"));
         onView(withId(R.id.imageview_dialog_resolve_edit_ok)).perform(click());

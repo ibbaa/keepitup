@@ -166,7 +166,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText(""));
         onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -189,7 +189,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("Password"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("äbc"));
         onView(withId(R.id.edittext_dialog_basic_auth_username)).check(matches(withTextColor(R.color.textColor)));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("pässwörd€"));
@@ -210,7 +210,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Value contains invalid characters"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText("abc"));
@@ -321,7 +321,7 @@ public class BasicAuthDialogTest extends BaseUITest {
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("")));
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(typeText("456"));
+        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(clickAfterWindowSettled(), typeText("456"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withPasswordVisibility(false)));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).check(matches(withText("456")));
@@ -344,7 +344,7 @@ public class BasicAuthDialogTest extends BaseUITest {
     public void testInitialUsernameAndPasswordFieldEmptySubmitsEmpty() {
         activityScenario = launchSettingsInputActivity(GlobalSettingsActivity.class, getBypassSystemSAFBundle());
         openBasicAuthDialog("abc:123");
-        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(typeText("456"));
+        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(clickAfterWindowSettled(), typeText("456"));
         onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(replaceText(""));
         rotateScreen(activityScenario);
         rotateScreen(activityScenario);

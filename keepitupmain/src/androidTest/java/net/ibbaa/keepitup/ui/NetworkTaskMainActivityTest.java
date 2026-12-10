@@ -984,7 +984,7 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(isRoot()).perform(waitFor(500));
         onView(allOf(withId(R.id.imageview_list_item_network_task_edit), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 0))).perform(click());
         onView(withId(R.id.radiobutton_dialog_network_task_edit_snmp_version_v1)).perform(click());
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("public"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("public"), closeSoftKeyboard());
         onView(withId(R.id.imageview_dialog_network_task_edit_ok)).perform(clickAfterWindowSettled());
         NetworkTask taskAfter = getNetworkTaskDAO().readAllNetworkTasks().get(0);
         AccessTypeData dataAfter = getAccessTypeDataDAO().readAccessTypeDataForNetworkTask(taskAfter.getId());
@@ -2362,7 +2362,7 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_network_task_snmp_interfaces), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 1))).check(matches(withText("Interfaces: 0 configured, 0 monitored")));
         onView(allOf(withId(R.id.imageview_list_item_network_task_edit), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 1))).perform(click());
         onView(withId(R.id.textview_dialog_network_task_edit_snmp_community_label)).check(matches(withTextColor(R.color.textErrorColor)));
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("testcommunity"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("testcommunity"), closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_network_task_edit_snmp_community_label)).check(matches(withTextColor(R.color.textErrorColor)));
         onView(withId(R.id.imageview_dialog_network_task_edit_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withId(R.id.textview_list_item_network_task_snmp_community), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 1))).check(matches(not(isDisplayed())));
@@ -2487,7 +2487,7 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(allOf(withId(R.id.cardview_list_item_header), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 1))).perform(click());
         onView(withId(R.id.edittext_dialog_header_edit_name)).perform(performClickIgnoringVisibility());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
-        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(typeText("123"));
+        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(clickAfterWindowSettled(), typeText("123"));
         onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         onView(allOf(withId(R.id.textview_list_item_header_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 0))).check(matches(withText("ABC")));
@@ -2520,7 +2520,7 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(allOf(withId(R.id.cardview_list_item_header), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 0))).perform(click());
         onView(withId(R.id.edittext_dialog_header_edit_name)).perform(performClickIgnoringVisibility());
         onView(withId(R.id.edittext_dialog_basic_auth_username)).perform(replaceText("abc"));
-        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(typeText("123"));
+        onView(withId(R.id.edittext_dialog_basic_auth_password)).perform(clickAfterWindowSettled(), typeText("123"));
         onView(withId(R.id.imageview_dialog_basic_auth_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.imageview_dialog_header_edit_ok)).perform(click());
         onView(allOf(withId(R.id.textview_list_item_header_name), withChildDescendantAtPosition(withId(R.id.listview_dialog_headers_headers), 0))).check(matches(withText("Authorization")));
@@ -2931,8 +2931,8 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(allOf(withText("Authorization (header)"), withGridLayoutPosition(3, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_credential_info_ok)).perform(click());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(typeText("12345678"), closeSoftKeyboard());
-        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(typeText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password)).perform(clickAfterWindowSettled(), typeText("12345678"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_export_encrypt_password_confirm)).perform(clickAfterWindowSettled(), typeText("12345678"), closeSoftKeyboard());
         onView(withId(R.id.imageview_dialog_export_encrypt_ok)).perform(click());
         onView(withId(R.id.edittext_dialog_file_choose_folder)).check(matches(withText("config")));
         onView(withId(R.id.edittext_dialog_file_choose_file)).check(matches(withText("keepitup_config.json")));
@@ -3755,7 +3755,7 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_network_task_edit_snmp_interfaces_value)).check(matches(withText("Click here (3 interfaces)")));
         onView(withId(R.id.edittext_dialog_network_task_edit_address)).perform(replaceText("192.168.1.100"));
         onView(withId(R.id.edittext_dialog_network_task_edit_port)).perform(replaceText("161"));
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("public"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("public"), closeSoftKeyboard());
         onView(withId(R.id.imageview_dialog_network_task_edit_ok)).perform(clickAfterWindowSettled());
         onView(allOf(withId(R.id.textview_list_item_network_task_snmp_interfaces), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 0))).check(matches(withText("Interfaces: 3 configured, 1 monitored")));
         onView(isRoot()).perform(waitFor(500));

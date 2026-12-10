@@ -428,7 +428,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withText(StringUtil.getSecretPlaceholder())));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("newcommunity"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("newcommunity"), closeSoftKeyboard());
         onView(withId(R.id.radiobutton_dialog_network_task_edit_snmp_version_v2c)).perform(click());
         onView(withText("Ping")).perform(clickAfterWindowSettled());
         NetworkTaskEditDialog dialog = (NetworkTaskEditDialog) getActivity(activityScenario).getSupportFragmentManager().getFragments().get(0);
@@ -1760,7 +1760,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Maximum: 10")).check(matches(isDisplayed()));
         onView(withText("Package size")).check(matches(isDisplayed()));
         onView(withText("Maximum: 65527")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_network_task_edit_ping_count)).perform(replaceText("25"));
         onView(withId(R.id.edittext_dialog_network_task_edit_ping_package_size)).perform(replaceText("0"));
@@ -1774,7 +1774,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Minimum: 1")).check(matches(isDisplayed()));
         onView(withText("Ping count")).check(matches(isDisplayed()));
         onView(withText("Maximum: 10")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_network_task_edit_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -1798,7 +1798,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Minimum: 1")).check(matches(isDisplayed()));
         onView(withText("Connect count")).check(matches(isDisplayed()));
         onView(withText("Maximum: 10")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_network_task_edit_port)).perform(replaceText("80"));
         onView(withId(R.id.edittext_dialog_network_task_edit_connect_count)).perform(replaceText("25"));
@@ -1812,7 +1812,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Minimum: 1")).check(matches(isDisplayed()));
         onView(withText("Connect count")).check(matches(isDisplayed()));
         onView(withText("Maximum: 10")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_network_task_edit_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -1830,7 +1830,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("No valid URL")).check(matches(isDisplayed()));
         onView(withText("Interval")).check(matches(isDisplayed()));
         onView(withText("Minimum: 1")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_network_task_edit_address)).perform(replaceText("http://test"));
         onView(withId(R.id.edittext_dialog_network_task_edit_interval)).perform(replaceText("55"));
@@ -1853,7 +1853,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Minimum: 1")).check(matches(isDisplayed()));
         onView(withText("Community")).check(matches(isDisplayed()));
         onView(withText("Value contains invalid characters")).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_network_task_edit_interval)).perform(replaceText("15"));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(replaceText("public"));
@@ -1865,7 +1865,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Minimum: 1")).check(doesNotExist());
         onView(withText("Community")).check(doesNotExist());
         onView(withText("Value contains invalid characters")).check(doesNotExist());
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_network_task_edit_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -1886,7 +1886,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(allOf(withText("No value specified"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
         onView(withText("Interval")).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(3, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_network_task_edit_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
@@ -3110,7 +3110,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("newcommunity"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("newcommunity"), closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withPasswordVisibility(false)));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withText("newcommunity")));
@@ -3144,7 +3144,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(typeText("newcommunity"), closeSoftKeyboard());
+        onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(clickAfterWindowSettled(), typeText("newcommunity"), closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withPasswordVisibility(false)));
         onView(withId(R.id.edittext_dialog_network_task_edit_snmp_community)).check(matches(withText("newcommunity")));
@@ -3598,7 +3598,7 @@ public class NetworkTaskEditDialogTest extends BaseUITest {
         onView(withText("Host")).check(matches(isDisplayed()));
         onView(withText("Community")).check(doesNotExist());
         onView(withText("Value contains invalid characters")).check(doesNotExist());
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.imageview_dialog_network_task_edit_cancel)).perform(clickAfterWindowSettled());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());

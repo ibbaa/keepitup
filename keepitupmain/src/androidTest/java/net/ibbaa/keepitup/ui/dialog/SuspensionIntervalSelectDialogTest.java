@@ -17,7 +17,6 @@
 package net.ibbaa.keepitup.ui.dialog;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
@@ -470,7 +469,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("Start"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Intervals must not overlap and must have a distance of at least 30 minutes from each other. Interval length minimum is 30 minutes."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_hour)).perform(setNumber(10));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_minute)).perform(setNumber(0));
         updateNumberPickerStatus(intervalSelectDialog);
@@ -478,7 +477,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("Start"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Intervals must not overlap and must have a distance of at least 30 minutes from each other. Interval length minimum is 30 minutes."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         updateNumberPickerStatus(intervalSelectDialog);
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("Start")));
         onView(withId(R.id.imageview_dialog_suspension_interval_select_cancel)).perform(clickAfterWindowSettled());
@@ -507,7 +506,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("Start"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Intervals must not overlap and must have a distance of at least 30 minutes from each other. Interval length minimum is 30 minutes."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("Start")));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_hour)).check(matches(withValue(10)));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_minute)).check(matches(withValue(11)));
@@ -569,7 +568,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("End"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Interval length minimum is 30 minutes."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("End")));
         onView(withId(R.id.imageview_dialog_suspension_interval_select_cancel)).perform(clickAfterWindowSettled());
         intervalsDialog.dismiss();
@@ -595,7 +594,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("End"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Intervals must not overlap and must have a distance of at least 30 minutes from each other."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("End")));
         onView(withId(R.id.imageview_dialog_suspension_interval_select_cancel)).perform(clickAfterWindowSettled());
         intervalsDialog.dismiss();
@@ -623,7 +622,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(allOf(withText("Intervals must not overlap and must have a distance of at least 30 minutes from each other."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(allOf(withText("End"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Interval length minimum is 30 minutes."), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("End")));
         onView(withId(R.id.imageview_dialog_suspension_interval_select_cancel)).perform(clickAfterWindowSettled());
         intervalsDialog.dismiss();
@@ -657,7 +656,7 @@ public class SuspensionIntervalSelectDialogTest extends BaseUITest {
         onView(withId(R.id.textview_dialog_validator_error_title)).check(matches(withText("Validation failed")));
         onView(allOf(withText("End"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Interval length minimum is 30 minutes."), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.textview_dialog_suspension_interval_select_time_label)).check(matches(withText("End")));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_hour)).check(matches(withValue(9)));
         onView(withId(R.id.picker_dialog_suspension_interval_select_time_minute)).check(matches(withValue(3)));

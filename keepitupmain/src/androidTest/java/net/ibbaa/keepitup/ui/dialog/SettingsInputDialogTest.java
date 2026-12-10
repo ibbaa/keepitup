@@ -108,7 +108,7 @@ public class SettingsInputDialogTest extends BaseUITest {
         onView(allOf(withText("field"), withGridLayoutPosition(2, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("testfailed2"), withGridLayoutPosition(2, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_validator_error_ok)).check(matches(withGridLayoutPositionAndSpan(3, 1, GridLayout.CENTER, 0, 2, GridLayout.CENTER)));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         onView(withId(R.id.edittext_dialog_settings_input_value)).perform(replaceText("success"));
         onView(withId(R.id.imageview_dialog_settings_input_ok)).perform(click());
         assertEquals(0, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());

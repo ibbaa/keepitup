@@ -403,7 +403,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(typeText("newauth"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(clickAfterWindowSettled(), typeText("newauth"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.spinner_dialog_snmp_auth_snmp_auth_algorithm)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is("None"))).inRoot(isPlatformPopup()).perform(click());
@@ -446,7 +446,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(typeText("newpriv"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(clickAfterWindowSettled(), typeText("newpriv"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.spinner_dialog_snmp_auth_snmp_priv_algorithm)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is("None"))).inRoot(isPlatformPopup()).perform(click());
@@ -706,7 +706,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(typeText("newauth"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(clickAfterWindowSettled(), typeText("newauth"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).check(matches(withPasswordVisibility(false)));
@@ -727,7 +727,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(typeText("newauth"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(clickAfterWindowSettled(), typeText("newauth"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).check(matches(withPasswordVisibility(false)));
@@ -758,7 +758,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(typeText("newpriv"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(clickAfterWindowSettled(), typeText("newpriv"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).check(matches(withPasswordVisibility(false)));
@@ -780,7 +780,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(click());
         onView(isRoot()).perform(waitFor(500));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).check(matches(withText("")));
-        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(typeText("newpriv"));
+        onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(clickAfterWindowSettled(), typeText("newpriv"));
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(closeSoftKeyboard());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).check(matches(withPasswordVisibility(false)));
@@ -806,7 +806,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Auth username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 255"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_user_name)).perform(replaceText("validuser"));
         onView(withId(R.id.imageview_dialog_snmp_auth_ok)).perform(click());
@@ -825,7 +825,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Auth username"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 255"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_user_name)).perform(replaceText("validuser"));
         onView(withId(R.id.imageview_dialog_snmp_auth_ok)).perform(click());
@@ -845,7 +845,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Auth passphrase"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 255"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_auth_passphrase)).perform(replaceText("valid"));
         onView(withId(R.id.imageview_dialog_snmp_auth_ok)).perform(click());
@@ -866,7 +866,7 @@ public class SNMPAuthDialogTest extends BaseUITest {
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Privacy passphrase"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 255"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
-        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         assertEquals(1, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(withId(R.id.edittext_dialog_snmp_auth_snmp_priv_passphrase)).perform(replaceText("valid"));
         onView(withId(R.id.imageview_dialog_snmp_auth_ok)).perform(click());
