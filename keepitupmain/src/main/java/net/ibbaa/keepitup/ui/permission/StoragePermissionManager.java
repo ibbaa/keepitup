@@ -37,7 +37,7 @@ public class StoragePermissionManager implements IStoragePermissionManager {
     private final String mimeType;
 
     public StoragePermissionManager() {
-        this("application/json");
+        this(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ? "application/json" : "*/*");
     }
 
     public StoragePermissionManager(String mimeType) {

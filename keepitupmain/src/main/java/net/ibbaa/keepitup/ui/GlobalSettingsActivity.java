@@ -64,7 +64,6 @@ import net.ibbaa.keepitup.util.BundleUtil;
 import net.ibbaa.keepitup.util.FileUtil;
 import net.ibbaa.keepitup.util.NumberUtil;
 import net.ibbaa.keepitup.util.StringUtil;
-import net.ibbaa.keepitup.util.SystemUtil;
 import net.ibbaa.keepitup.util.TimeUtil;
 
 import java.io.File;
@@ -416,7 +415,7 @@ public class GlobalSettingsActivity extends SettingsInputActivity implements Sus
     private void prepareDownloadFolderLauncher() {
         Log.d(GlobalSettingsActivity.class.getName(), "prepareDownloadFolderLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             downloadFolderLauncher = new GenericPermissionLauncher(this, this::grantArbitraryDownloadFolderPermission);
         } else {
             downloadFolderLauncher = new NullPermissionLauncher();
@@ -567,7 +566,7 @@ public class GlobalSettingsActivity extends SettingsInputActivity implements Sus
     private void prepareLogFolderLauncher() {
         Log.d(GlobalSettingsActivity.class.getName(), "prepareLogFolderLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             logFolderLauncher = new GenericPermissionLauncher(this, this::grantArbitraryLogFolderPermission);
         } else {
             logFolderLauncher = new NullPermissionLauncher();

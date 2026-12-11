@@ -82,7 +82,6 @@ import net.ibbaa.keepitup.util.BundleUtil;
 import net.ibbaa.keepitup.util.CollectionUtil;
 import net.ibbaa.keepitup.util.HTTPUtil;
 import net.ibbaa.keepitup.util.StringUtil;
-import net.ibbaa.keepitup.util.SystemUtil;
 import net.ibbaa.keepitup.util.ThreadUtil;
 import net.ibbaa.keepitup.util.UIUtil;
 
@@ -411,8 +410,8 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
     private void handleSAFNotice() {
         Log.d(NetworkTaskMainActivity.class.getName(), "handleSAFNotice");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (!SystemUtil.supportsSAFFeature() || bypassSystemSAF) {
-            Log.d(NetworkTaskMainActivity.class.getName(), "SAF not supported. Not showing dialog.");
+        if (bypassSystemSAF) {
+            Log.d(NetworkTaskMainActivity.class.getName(), "SAF bypassed. Not showing dialog.");
             return;
         }
         PreferenceManager preferenceManager = new PreferenceManager(this);
@@ -473,7 +472,7 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
     private void checkSAFPermissions() {
         PreferenceManager preferenceManager = new PreferenceManager(this);
         IPermissionManager permissionManager = getPermissionManager();
-        if (SystemUtil.supportsSAFFeature() && preferenceManager.getPreferenceAllowArbitraryFileLocation() && permissionManager.hasPostNotificationsPermission(this) && !folderPermissionNotificationSent) {
+        if (preferenceManager.getPreferenceAllowArbitraryFileLocation() && permissionManager.hasPostNotificationsPermission(this) && !folderPermissionNotificationSent) {
             if (preferenceManager.getPreferenceLogFile()) {
                 if (!checkArbitraryLogFolderPermission(preferenceManager)) {
                     Log.d(NetworkTaskMainActivity.class.getName(), "Log folder permission is missing");

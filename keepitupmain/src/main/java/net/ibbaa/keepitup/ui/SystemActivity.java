@@ -87,7 +87,6 @@ import net.ibbaa.keepitup.util.DebugUtil;
 import net.ibbaa.keepitup.util.FileUtil;
 import net.ibbaa.keepitup.util.StreamUtil;
 import net.ibbaa.keepitup.util.StringUtil;
-import net.ibbaa.keepitup.util.SystemUtil;
 import net.ibbaa.keepitup.util.ThreadUtil;
 
 import java.io.File;
@@ -520,7 +519,7 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
     private void prepareDownloadFolderLauncher() {
         Log.d(SystemActivity.class.getName(), "prepareDownloadFolderLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             downloadFolderLauncher = new GenericPermissionLauncher(this, this::grantArbitraryDownloadFolderPermission);
         } else {
             downloadFolderLauncher = new NullPermissionLauncher();
@@ -530,7 +529,7 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
     private void prepareLogFolderLauncher() {
         Log.d(SystemActivity.class.getName(), "prepareLogFolderLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             logFolderLauncher = new GenericPermissionLauncher(this, this::grantArbitraryLogFolderPermission);
         } else {
             logFolderLauncher = new NullPermissionLauncher();
@@ -540,7 +539,7 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
     private void prepareArbitraryFolderLauncher() {
         Log.d(SystemActivity.class.getName(), "prepareArbitraryFolderLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             arbitraryFolderLauncher = new GenericPermissionLauncher(this, this::grantArbitraryFolderPermissions);
         } else {
             arbitraryFolderLauncher = new NullPermissionLauncher();
@@ -553,22 +552,13 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
 
     private void prepareAllowArbitraryFileLocationSwitch() {
         Log.d(SystemActivity.class.getName(), "prepareAllowArbitraryFileLocationSwitch");
-        CardView arbitraryFileLocationCardView = findViewById(R.id.cardview_activity_system_allow_arbitrary_file_location);
         arbitraryFileLocationSwitch = findViewById(R.id.switch_activity_system_allow_arbitrary_file_location);
         arbitraryFileLocationOnOffText = findViewById(R.id.textview_activity_system_allow_arbitrary_file_location_on_off);
         PreferenceManager preferenceManager = new PreferenceManager(this);
-        if (SystemUtil.supportsSAFFeature()) {
-            Log.d(SystemActivity.class.getName(), "API version is " + Build.VERSION.SDK_INT + ". Enable SAF feature.");
-            arbitraryFileLocationCardView.setVisibility(View.VISIBLE);
-            arbitraryFileLocationSwitch.setOnCheckedChangeListener(null);
-            arbitraryFileLocationSwitch.setChecked(preferenceManager.getPreferenceAllowArbitraryFileLocation());
-            arbitraryFileLocationSwitch.setOnCheckedChangeListener(this::onAllowArbitraryFileLocationCheckedChanged);
-            prepareAllowArbitraryFileLocationOnOffText();
-        } else {
-            Log.d(SystemActivity.class.getName(), "API version is " + Build.VERSION.SDK_INT + ". Disable SAF feature.");
-            arbitraryFileLocationCardView.setVisibility(View.GONE);
-            arbitraryFileLocationSwitch.setChecked(false);
-        }
+        arbitraryFileLocationSwitch.setOnCheckedChangeListener(null);
+        arbitraryFileLocationSwitch.setChecked(preferenceManager.getPreferenceAllowArbitraryFileLocation());
+        arbitraryFileLocationSwitch.setOnCheckedChangeListener(this::onAllowArbitraryFileLocationCheckedChanged);
+        prepareAllowArbitraryFileLocationOnOffText();
     }
 
     private void prepareAllowArbitraryFileLocationOnOffText() {
@@ -854,7 +844,7 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
     private void prepareConfigurationExportFileLauncher() {
         Log.d(SystemActivity.class.getName(), "prepareConfigurationExportFileLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             exportFileLauncher = new GenericPermissionLauncher(this, this::grantConfigurationExportFilePermission);
         } else {
             exportFileLauncher = new NullPermissionLauncher();
@@ -864,7 +854,7 @@ public class SystemActivity extends SettingsInputActivity implements MessageSupp
     private void prepareConfigurationImportFileLauncher() {
         Log.d(SystemActivity.class.getName(), "prepareConfigurationImportFileLauncher");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (SystemUtil.supportsSAFFeature() && !bypassSystemSAF) {
+        if (!bypassSystemSAF) {
             importFileLauncher = new GenericPermissionLauncher(this, this::grantConfigurationImportFilePermission);
         } else {
             importFileLauncher = new NullPermissionLauncher();

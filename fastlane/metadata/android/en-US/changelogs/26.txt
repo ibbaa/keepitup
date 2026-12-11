@@ -1,5 +1,6 @@
 * New target API level is 37 (Android 17), applied all required changes
 * Android 17: New permission for local network access (shown as "Nearby devices"), required for network tasks with targets in the local network
+* SAF (Storage Access Framework) based storage (system setting 'allow arbitrary file location') is now available on all supported devices
 * Battery optimization is available again on Android 15 and later, the system settings now also show if background usage is restricted
 * Fixed a bug that may cause a crash under very rare conditions when using drag and drop
 * Fixed handling of non-ASCII characters in HTTP header values and Basic Auth credentials
