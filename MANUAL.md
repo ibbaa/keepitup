@@ -418,9 +418,8 @@ Choose between **System** (follows Android dark/light mode), **Light** and
 ### Allow Arbitrary File Location
 
 Enables the Android Storage Access Framework (SAF) for folder and file
-selection. SAF is the recommended approach on Android 10 and later and is
-required for reliable access to external storage on Android 14+. It is
-recommended to enable this setting.
+selection. SAF is the recommended approach and is required for reliable 
+access to external storage on Android 14+. It is recommended to enable this setting.
 
 Note that SAF permissions may occasionally be withdrawn by the system if
 the app is unused for an extended period. The app will send a notification
