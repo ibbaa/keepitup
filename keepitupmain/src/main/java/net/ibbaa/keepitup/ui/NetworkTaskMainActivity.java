@@ -150,7 +150,7 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
         startForegroundServiceDelayed();
         checkInvalidCredentials();
         checkPermissions();
-        //handleSAFNotice();
+        handleSAFNotice();
     }
 
     private void initDragAndDrop() {
@@ -406,7 +406,6 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
         checkSAFPermissions();
     }
 
-    @SuppressWarnings("unused")
     private void handleSAFNotice() {
         Log.d(NetworkTaskMainActivity.class.getName(), "handleSAFNotice");
         boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
@@ -415,16 +414,23 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
             return;
         }
         PreferenceManager preferenceManager = new PreferenceManager(this);
-        if (preferenceManager.getPreferenceAllowArbitraryFileLocation()) {
-            Log.d(NetworkTaskMainActivity.class.getName(), "SAF is enabled. Not showing dialog.");
+        if (preferenceManager.getPreferenceSAFNoticeShown()) {
+            Log.d(NetworkTaskMainActivity.class.getName(), "SAF notice already shown. Not showing dialog.");
             return;
         }
-        if (!preferenceManager.getPreferenceSAFNoticeShown()) {
-            FragmentManager fragmentManager = getSupportFragmentManager();
-            String tag = GeneralMessageDialog.class.getName();
-            if (fragmentManager.findFragmentByTag(tag) == null) {
-                showMessageDialog(getResources().getString(R.string.text_dialog_general_message_saf_notice_title), getResources().getString(R.string.text_dialog_general_message_saf_notice_message), Typeface.NORMAL, Message.SAFNOTICE.name(), true);
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        String tag = GeneralMessageDialog.class.getName();
+        if (fragmentManager.findFragmentByTag(tag) == null) {
+            String message;
+            if (preferenceManager.getPreferenceAllowArbitraryFileLocation()) {
+                message = getResources().getString(R.string.text_dialog_general_message_saf_notice_message_enabled);
+            } else {
+                message = getResources().getString(R.string.text_dialog_general_message_saf_notice_message_disabled);
             }
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                message = message + "\n\n" + getResources().getString(R.string.text_dialog_general_message_saf_notice_message_internal_storage);
+            }
+            showMessageDialog(getResources().getString(R.string.text_dialog_general_message_saf_notice_title), message, Typeface.NORMAL, Message.SAFNOTICE.name(), true);
         }
     }
 

@@ -23,11 +23,14 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 
+import android.content.Intent;
+
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.MediumTest;
 
 import net.ibbaa.keepitup.R;
+import net.ibbaa.keepitup.test.mock.TestRegistry;
 import net.ibbaa.keepitup.ui.BaseUITest;
 import net.ibbaa.keepitup.ui.NetworkTaskMainActivity;
 import net.ibbaa.keepitup.util.BundleUtil;
@@ -46,7 +49,7 @@ public class ConfirmDialogTest extends BaseUITest {
     @Before
     public void beforeEachTestMethod() {
         super.beforeEachTestMethod();
-        activityScenario = ActivityScenario.launch(NetworkTaskMainActivity.class);
+        activityScenario = ActivityScenario.launch(new Intent(TestRegistry.getContext(), NetworkTaskMainActivity.class).putExtras(getBypassSystemSAFBundle()));
     }
 
     @After

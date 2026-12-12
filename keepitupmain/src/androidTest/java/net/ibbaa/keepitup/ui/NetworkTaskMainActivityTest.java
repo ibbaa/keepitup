@@ -50,6 +50,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.action.ViewActions;
@@ -191,6 +192,71 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         onView(allOf(withId(R.id.textview_list_item_network_task_last_exec_timestamp), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 3))).check(matches(withText("Last execution: not executed")));
         onView(allOf(withId(R.id.textview_list_item_network_task_snmp_community), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 3))).check(matches(not(isDisplayed())));
         onView(allOf(withId(R.id.textview_list_item_network_task_snmp_interfaces), withChildDescendantAtPosition(withId(R.id.listview_activity_main_network_tasks), 3))).check(matches(withText("Interfaces: 0 configured, 0 monitored")));
+        activityScenario.close();
+    }
+
+    @Test
+    public void testSAFNoticeSAFDisabled() {
+        getNetworkTaskDAO().insertNetworkTask(getNetworkTask1());
+        getPreferenceManager().setPreferenceAllowArbitraryFileLocation(false);
+        ActivityScenario<?> activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(matches(withText("Important: next update requires reinstallation")));
+        onView(withId(R.id.textview_dialog_general_message_message)).check(matches(withText(getExpectedSAFNoticeMessage(getExpectedSAFNoticeMessageDisabled()))));
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).check(matches(withText("Do not show again")));
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).check(matches(isDisplayed()));
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).check(matches(not(isChecked())));
+        onView(withId(R.id.imageview_dialog_general_message_ok)).perform(clickAfterWindowSettled());
+        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
+        activityScenario.close();
+    }
+
+    @Test
+    public void testSAFNoticeSAFEnabled() {
+        getNetworkTaskDAO().insertNetworkTask(getNetworkTask1());
+        getPreferenceManager().setPreferenceAllowArbitraryFileLocation(true);
+        ActivityScenario<?> activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(matches(withText("Important: next update requires reinstallation")));
+        onView(withId(R.id.textview_dialog_general_message_message)).check(matches(withText(getExpectedSAFNoticeMessage(getExpectedSAFNoticeMessageEnabled()))));
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).check(matches(withText("Do not show again")));
+        onView(withId(R.id.imageview_dialog_general_message_ok)).perform(clickAfterWindowSettled());
+        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
+        activityScenario.close();
+    }
+
+    @Test
+    public void testSAFNoticeNoNetworkTasks() {
+        getPreferenceManager().setPreferenceAllowArbitraryFileLocation(false);
+        ActivityScenario<?> activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(matches(withText("Important: next update requires reinstallation")));
+        onView(withId(R.id.textview_dialog_general_message_message)).check(matches(withText(getExpectedSAFNoticeMessage(getExpectedSAFNoticeMessageDisabled()))));
+        onView(withId(R.id.imageview_dialog_general_message_ok)).perform(clickAfterWindowSettled());
+        onView(withId(R.id.listview_activity_main_network_tasks)).check(matches(withListSize(0)));
+        activityScenario.close();
+    }
+
+    @Test
+    public void testSAFNoticeDoNotShowAgain() {
+        getNetworkTaskDAO().insertNetworkTask(getNetworkTask1());
+        getPreferenceManager().setPreferenceAllowArbitraryFileLocation(false);
+        ActivityScenario<?> activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(matches(withText("Important: next update requires reinstallation")));
+        onView(withId(R.id.imageview_dialog_general_message_ok)).perform(clickAfterWindowSettled());
+        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
+        activityScenario.onActivity(Activity::recreate);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(matches(withText("Important: next update requires reinstallation")));
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).perform(clickAfterWindowSettled());
+        onView(withId(R.id.checkbox_dialog_general_message_donotshowagain)).check(matches(isChecked()));
+        onView(withId(R.id.imageview_dialog_general_message_ok)).perform(clickAfterWindowSettled());
+        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
+        activityScenario.onActivity(Activity::recreate);
+        waitUntilTopWindowFocused(500);
+        onView(withId(R.id.textview_dialog_general_message_title)).check(doesNotExist());
+        onView(withId(R.id.listview_activity_main_network_tasks)).check(matches(withListSize(1)));
         activityScenario.close();
     }
 
@@ -4054,6 +4120,32 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
         header.setValue("Value" + number);
         header.setValueValid(true);
         return header;
+    }
+
+    private String getExpectedSAFNoticeMessage(String message) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return message + "\n\nIf the internal storage is not shown in the file picker, select 'Show internal storage' from the picker's menu.";
+        }
+        return message;
+    }
+
+    @SuppressWarnings("TextBlockMigration")
+    private String getExpectedSAFNoticeMessageDisabled() {
+        return "If you installed Keep it up from F-Droid: the next version will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
+                "To keep your configuration:\n" +
+                "1. Open System and enable 'Allow arbitrary file location'. Otherwise the export is stored in the app's own folder, which is deleted on uninstall.\n" +
+                "2. Tap 'Export configuration' and choose a location outside the app, e.g. the Download folder. Select 'Encrypt file (recommended)' to include passwords and other credentials.\n" +
+                "3. After reinstalling, use 'Import configuration' in System.\n\n" +
+                "Installations from GitHub are not affected.";
+    }
+
+    @SuppressWarnings("TextBlockMigration")
+    private String getExpectedSAFNoticeMessageEnabled() {
+        return "If you installed Keep it up from F-Droid: the next version will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
+                "To keep your configuration:\n" +
+                "1. Open System, tap 'Export configuration' and choose a location outside the app, e.g. the Download folder. Select 'Encrypt file (recommended)' to include passwords and other credentials.\n" +
+                "2. After reinstalling, use 'Import configuration' in System.\n\n" +
+                "Installations from GitHub are not affected.";
     }
 
     private NetworkTaskAdapter getAdapter(ActivityScenario<?> activityScenario) {

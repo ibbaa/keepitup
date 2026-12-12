@@ -46,7 +46,7 @@ public class SystemClipboardManagerTest extends BaseUITest {
     @Before
     public void beforeEachTestMethod() {
         super.beforeEachTestMethod();
-        activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class);
+        activityScenario = launchRecyclerViewBaseActivity(NetworkTaskMainActivity.class, getBypassSystemSAFBundle());
         waitUntilActivityFocused(activityScenario);
         clipboardManager = new SystemClipboardManager(TestRegistry.getContext());
     }
