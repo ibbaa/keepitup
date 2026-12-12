@@ -81,6 +81,7 @@ import net.ibbaa.keepitup.ui.validation.NetworkTaskNameFieldValidator;
 import net.ibbaa.keepitup.util.BundleUtil;
 import net.ibbaa.keepitup.util.CollectionUtil;
 import net.ibbaa.keepitup.util.HTTPUtil;
+import net.ibbaa.keepitup.util.SignatureUtil;
 import net.ibbaa.keepitup.util.StringUtil;
 import net.ibbaa.keepitup.util.ThreadUtil;
 import net.ibbaa.keepitup.util.UIUtil;
@@ -416,6 +417,10 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
         PreferenceManager preferenceManager = new PreferenceManager(this);
         if (preferenceManager.getPreferenceSAFNoticeShown()) {
             Log.d(NetworkTaskMainActivity.class.getName(), "SAF notice already shown. Not showing dialog.");
+            return;
+        }
+        if (SignatureUtil.isSignedWithGitHubKey(this)) {
+            Log.d(NetworkTaskMainActivity.class.getName(), "App is signed with GitHub key and not affected. Not showing dialog.");
             return;
         }
         FragmentManager fragmentManager = getSupportFragmentManager();

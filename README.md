@@ -4,6 +4,36 @@
 
 It periodically checks the availability and reachability of network services via Ping, TCP Connect, HTTP/HTTPS Download, and SNMP. Each check is logged with its result and duration, and notifications can be sent on failure or on status changes.
 
+## ⚠️ Upcoming signing key change for F-Droid users (version 1.15.0)
+
+Starting with version 1.15.0, the F-Droid version of Keep it up will be built
+reproducibly and signed with the same key as the GitHub releases. This means
+that F-Droid will not be able to update an existing installation from F-Droid.
+You will have to uninstall the app and install version 1.15.0 again, which
+deletes all tasks, logs and settings.
+
+**Not affected:** installations from GitHub.
+
+Version 1.14.0 is a preparation release. Nothing changes yet, but please
+export your configuration now, so you can restore it after reinstalling:
+
+1. Open the **System** settings and enable **Allow arbitrary file location**
+   (if not already enabled).
+2. Select **Export configuration** and save the file to a folder of your choice
+   outside the app's own storage (e.g. Documents or Download). Use the encrypted
+   export to include passwords and other credentials; an unencrypted export
+   excludes them.
+3. After installing version 1.15.0, select **Import configuration** and choose
+   the exported file.
+
+After the import, the app asks again for permission to access the log and
+download folders, if these features are enabled.
+
+On Android 7 to 9, the internal storage may be hidden in the file picker.
+Select **Show internal storage** from the picker's menu to make it visible.
+
+---
+
 <b>Features</b>
 
 - Create multiple independent network tasks, each monitoring one network service at a configurable interval

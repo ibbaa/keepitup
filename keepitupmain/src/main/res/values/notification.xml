@@ -33,4 +33,5 @@
     <string name="notification_foreground_start_text">Please click here to open the app to start the foreground service for running network tasks</string>
     <string name="notification_log_permission_text">Missing write permission for configured log folder: %s. Please click here to grant the permission.</string>
     <string name="notification_download_permission_text">Missing write permission for configured download folder: %s. Please click here to grant the permission.</string>
+    <string name="notification_saf_notice_text">Important: the next update requires reinstallation. Please click here to see how to keep your configuration.</string>
 </resources>

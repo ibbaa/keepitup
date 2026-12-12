@@ -43,6 +43,7 @@ import net.ibbaa.keepitup.ui.GlobalSettingsActivity;
 import net.ibbaa.keepitup.ui.NetworkTaskMainActivity;
 import net.ibbaa.keepitup.ui.mapping.EnumMapping;
 import net.ibbaa.keepitup.ui.permission.IPermissionManager;
+import net.ibbaa.keepitup.util.SignatureUtil;
 import net.ibbaa.keepitup.util.UIUtil;
 
 import java.text.DateFormat;
@@ -55,6 +56,7 @@ public class NotificationHandler {
     public final static int NOTIFICATION_FOREGROUND_START_ID = 1234;
     public final static int NOTIFICATION_MISSING_LOG_FOLDER_PERMISSION = -100;
     public final static int NOTIFICATION_MISSING_DOWNLOAD_FOLDER_PERMISSION = -200;
+    public final static int NOTIFICATION_SAF_NOTICE = -300;
     public final static int NOTIFICATION_FOREGROUND_NETWORKTASK_RUNNING_SERVICE_ID = 111;
 
     private final Context context;
@@ -125,7 +127,7 @@ public class NotificationHandler {
     }
 
     public Set<Integer> getReservedIDs() {
-        return Set.of(NOTIFICATION_FOREGROUND_START_ID, NOTIFICATION_MISSING_LOG_FOLDER_PERMISSION, NOTIFICATION_MISSING_DOWNLOAD_FOLDER_PERMISSION, NOTIFICATION_FOREGROUND_NETWORKTASK_RUNNING_SERVICE_ID);
+        return Set.of(NOTIFICATION_FOREGROUND_START_ID, NOTIFICATION_MISSING_LOG_FOLDER_PERMISSION, NOTIFICATION_MISSING_DOWNLOAD_FOLDER_PERMISSION, NOTIFICATION_SAF_NOTICE, NOTIFICATION_FOREGROUND_NETWORKTASK_RUNNING_SERVICE_ID);
     }
 
     private String getErrorChannelId() {
@@ -185,6 +187,25 @@ public class NotificationHandler {
         String text = getResources().getString(R.string.notification_download_permission_text, preferenceManager.getPreferenceArbitraryDownloadFolder());
         Notification notification = buildMessageNotificationFolderPermission(text);
         notificationManager.notify(NOTIFICATION_MISSING_DOWNLOAD_FOLDER_PERMISSION, notification);
+    }
+
+    public void sendMessageNotificationSAFNotice() {
+        Log.d(NotificationHandler.class.getName(), "sendMessageNotificationSAFNotice");
+        if (!permissionManager.hasPostNotificationsPermission(getContext())) {
+            Log.e(NotificationHandler.class.getName(), "Cannot send notification because of missing permission.");
+            return;
+        }
+        PreferenceManager preferenceManager = new PreferenceManager(getContext());
+        if (preferenceManager.getPreferenceSAFNoticeShown()) {
+            Log.d(NotificationHandler.class.getName(), "SAF notice was already shown. Skipping notification.");
+            return;
+        }
+        if (SignatureUtil.isSignedWithGitHubKey(getContext())) {
+            Log.d(NotificationHandler.class.getName(), "App is signed with GitHub key and not affected. Skipping notification.");
+            return;
+        }
+        Notification notification = buildMessageNotificationSAFNotice();
+        notificationManager.notify(NOTIFICATION_SAF_NOTICE, notification);
     }
 
     public void sendMessageNotificationForNetworkTask(NetworkTask task, LogEntry logEntry) {
@@ -256,6 +277,15 @@ public class NotificationHandler {
         messageNotificationBuilder = createMessageNotificationBuilder();
         messageNotificationBuilder.setSmallIcon(R.drawable.icon_notification_failure).setContentTitle(title).setContentText(notificationText).setStyle(new NotificationCompat.BigTextStyle().bigText(notificationText)).setPriority(NotificationCompat.PRIORITY_DEFAULT);
         return buildMessageNotification(GlobalSettingsActivity.class, messageNotificationBuilder, null, null);
+    }
+
+    private Notification buildMessageNotificationSAFNotice() {
+        Log.d(NotificationHandler.class.getName(), "buildMessageNotificationSAFNotice");
+        String title = getResources().getString(R.string.notification_title);
+        String text = getResources().getString(R.string.notification_saf_notice_text);
+        messageNotificationBuilder = createMessageNotificationBuilder();
+        messageNotificationBuilder.setSmallIcon(R.drawable.icon_notification_foreground_start).setContentTitle(title).setContentText(text).setStyle(new NotificationCompat.BigTextStyle().bigText(text)).setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        return buildMessageNotification(NetworkTaskMainActivity.class, messageNotificationBuilder, null, null);
     }
 
     private Notification buildMessageNotification(Class<? extends AppCompatActivity> activityClass, NotificationCompat.Builder notificationBuilder, String bundleKey, NetworkTask task) {

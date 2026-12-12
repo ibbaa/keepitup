@@ -1,10 +1,12 @@
+<b>Important for F-Droid users:</b> Starting with version 1.15.0, the app will be signed with a new key. F-Droid will not be able to update existing installations. The app will have to be uninstalled and installed again, which deletes all tasks and settings. Please export your configuration with version 1.14.0 beforehand (details: https://github.com/ibbaa/keepitup). Installations from GitHub are not affected.
+
 Keep it up checks the availability and reachability of network services via Ping, TCP Connect, HTTP/HTTPS Download, and SNMP periodically. Each check is logged with its result and duration, and notifications can be sent on failure or on status changes.
 
 <b>Features</b>
 
 - Create multiple independent network tasks, each monitoring one network service at a configurable interval
 - Supported types: Ping, TCP Connect, HTTP/HTTPS Download, SNMP (v1/v2c)
-- A can perform multiple attempts per execution. All results are logged including duration
+- A task can perform multiple attempts per execution. All results are logged including duration
 - SNMP queries the system group at each interval and supports per-interface monitoring with alerting on status changes
 - Downloaded files can automatically be deleted after a successful download or be kept
 - Notifications on failure, or when a service goes down or comes back up

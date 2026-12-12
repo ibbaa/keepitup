@@ -1,3 +1,5 @@
+<b>Wichtig für F-Droid-Nutzer:</b> Ab Version 1.15.0 wird die App mit einem neuen Schlüssel signiert. F-Droid kann bestehende Installationen dann nicht aktualisieren. Die App muss deinstalliert und neu installiert werden, dabei gehen alle Network Tasks und Einstellungen verloren. Daher bitte vorher mit Version 1.14.0 die Konfiguration exportieren (Details: https://github.com/ibbaa/keepitup). Installationen von GitHub sind nicht betroffen.
+
 Keep it up überprüft regelmäßig die Verfügbarkeit und Erreichbarkeit von Netzwerkdiensten mittels Ping, TCP-Connect, HTTP/HTTPS-Download und SNMP. Für jede Überprüfung wird das Ergebnis und die Dauer protokolliert, und bei Ausfällen oder Statusänderungen können Benachrichtigungen versendet werden.
 
 <b>Features</b>

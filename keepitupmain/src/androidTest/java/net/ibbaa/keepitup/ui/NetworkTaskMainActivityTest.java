@@ -4131,21 +4131,19 @@ public class NetworkTaskMainActivityTest extends BaseUITest {
 
     @SuppressWarnings("TextBlockMigration")
     private String getExpectedSAFNoticeMessageDisabled() {
-        return "If you installed Keep it up from F-Droid: the next version will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
+        return "The next version of Keep it up will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
                 "To keep your configuration:\n" +
                 "1. Open System and enable 'Allow arbitrary file location'. Otherwise the export is stored in the app's own folder, which is deleted on uninstall.\n" +
                 "2. Tap 'Export configuration' and choose a location outside the app, e.g. the Download folder. Select 'Encrypt file (recommended)' to include passwords and other credentials.\n" +
-                "3. After reinstalling, use 'Import configuration' in System.\n\n" +
-                "Installations from GitHub are not affected.";
+                "3. After reinstalling, use 'Import configuration' in System.";
     }
 
     @SuppressWarnings("TextBlockMigration")
     private String getExpectedSAFNoticeMessageEnabled() {
-        return "If you installed Keep it up from F-Droid: the next version will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
+        return "The next version of Keep it up will be signed with a new key. F-Droid will not be able to update the app. You will have to uninstall it and install the new version, which deletes all tasks and settings.\n\n" +
                 "To keep your configuration:\n" +
                 "1. Open System, tap 'Export configuration' and choose a location outside the app, e.g. the Download folder. Select 'Encrypt file (recommended)' to include passwords and other credentials.\n" +
-                "2. After reinstalling, use 'Import configuration' in System.\n\n" +
-                "Installations from GitHub are not affected.";
+                "2. After reinstalling, use 'Import configuration' in System.";
     }
 
     private NetworkTaskAdapter getAdapter(ActivityScenario<?> activityScenario) {

@@ -341,6 +341,35 @@ public class NotificationHandlerTest {
     }
 
     @Test
+    public void testSendMessageNotificationSAFNotice() {
+        notificationHandler.sendMessageNotificationSAFNotice();
+        assertTrue(notificationManager.wasNotifyCalled());
+        MockNotificationManager.NotifyCall notifyCall = notificationManager.getNotifyCalls().get(0);
+        assertEquals(NotificationHandler.NOTIFICATION_SAF_NOTICE, notifyCall.id());
+        assertEquals("KEEPITUP_ERROR_NOTIFICATION_CHANNEL", notifyCall.notification().getChannelId());
+        MockNotificationBuilder notificationBuilder = (MockNotificationBuilder) notificationHandler.getMessageNotificationBuilder();
+        assertEquals(R.drawable.icon_notification_foreground_start, notificationBuilder.getSmallIcon());
+        assertEquals("Keep it up", notificationBuilder.getContentTitle());
+        assertEquals("Important: the next update requires reinstallation. Please click here to see how to keep your configuration.", notificationBuilder.getContentText());
+        assertTrue(notificationBuilder.getStyle() instanceof NotificationCompat.BigTextStyle);
+        assertEquals(NotificationCompat.PRIORITY_DEFAULT, notificationBuilder.getPriority());
+    }
+
+    @Test
+    public void testSendMessageNotificationSAFNoticeWithoutPermission() {
+        permissionManager.setHasPostNotificationsPermission(false);
+        notificationHandler.sendMessageNotificationSAFNotice();
+        assertFalse(notificationManager.wasNotifyCalled());
+    }
+
+    @Test
+    public void testSendMessageNotificationSAFNoticeAlreadyShown() {
+        preferenceManager.setPreferenceSAFNoticeShown(true);
+        notificationHandler.sendMessageNotificationSAFNotice();
+        assertFalse(notificationManager.wasNotifyCalled());
+    }
+
+    @Test
     public void testBuildForegroundNotification() {
         Notification notification = notificationHandler.buildForegroundNotification();
         assertEquals("KEEPITUP_FOREGROUND_NOTIFICATION_CHANNEL", notification.getChannelId());
@@ -389,6 +418,7 @@ public class NotificationHandlerTest {
         assertTrue(reservedIDs.contains(NotificationHandler.NOTIFICATION_FOREGROUND_START_ID));
         assertTrue(reservedIDs.contains(NotificationHandler.NOTIFICATION_MISSING_LOG_FOLDER_PERMISSION));
         assertTrue(reservedIDs.contains(NotificationHandler.NOTIFICATION_MISSING_DOWNLOAD_FOLDER_PERMISSION));
+        assertTrue(reservedIDs.contains(NotificationHandler.NOTIFICATION_SAF_NOTICE));
     }
 
     private NetworkTask getNetworkTask1() {

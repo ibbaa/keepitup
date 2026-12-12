@@ -49,8 +49,19 @@ public class StartupService extends BroadcastReceiver {
             Log.d(StartupService.class.getName(), "Received system boot event.");
         } else if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
             Log.d(StartupService.class.getName(), "Received app replaced event.");
+            sendSAFNoticeNotification(context);
         } else {
             Log.e(StartupService.class.getName(), "Received unknown intent action: " + intent.getAction());
+        }
+    }
+
+    private void sendSAFNoticeNotification(Context context) {
+        Log.d(StartupService.class.getName(), "sendSAFNoticeNotification");
+        try {
+            NotificationHandler notificationHandler = new NotificationHandler(context, new PermissionManager());
+            notificationHandler.sendMessageNotificationSAFNotice();
+        } catch (Exception exc) {
+            Log.e(StartupService.class.getName(), "Error sending SAF notice notification.", exc);
         }
     }
 
