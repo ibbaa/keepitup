@@ -6,11 +6,13 @@ It periodically checks the availability and reachability of network services via
 
 ## ⚠️ Upcoming signing key change for F-Droid users (version 1.15.0)
 
-Starting with version 1.15.0, the F-Droid version of Keep it up will be built
+Starting with version 1.15.0, the F-Droid version of <i>Keep it up</i> will be built
 reproducibly and signed with the same key as the GitHub releases. This means
 that F-Droid will not be able to update an existing installation from F-Droid.
 You will have to uninstall the app and install version 1.15.0 again, which
-deletes all tasks, logs and settings.
+deletes all tasks, logs and settings. The reason for this are the new 
+Google Developer Verification requirements. It is necessary to use a signing key directly 
+controlled by the original developer rather than an F-Droid-managed key.
 
 **Not affected:** installations from GitHub.
 
