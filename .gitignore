@@ -16,3 +16,5 @@
 /.idea/androidTestResultsUserPreferences.xml
 /.idea/other.xml
 /.idea/runConfigurations.xml
+/log/
+*.apk
