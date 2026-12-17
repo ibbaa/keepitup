@@ -4,12 +4,12 @@
 
 It periodically checks the availability and reachability of network services via Ping, TCP Connect, HTTP/HTTPS Download, and SNMP. Each check is logged with its result and duration, and notifications can be sent on failure or on status changes.
 
-## ⚠️ Upcoming signing key change for F-Droid users (version 1.15.0)
+## ⚠️ Upcoming signing key change for F-Droid users
 
-Starting with version 1.15.0, the F-Droid version of <i>Keep it up</i> will be built
+Starting with the next version after 1.14.0, the F-Droid version of <i>Keep it up</i> will be built
 reproducibly and signed with the same key as the GitHub releases. This means
 that F-Droid will not be able to update an existing installation from F-Droid.
-You will have to uninstall the app and install version 1.15.0 again, which
+You will have to uninstall the app and install the new version again, which
 deletes all tasks, logs and settings. The reason for this are the new 
 Google Developer Verification requirements. It is necessary to use a signing key directly 
 controlled by the original developer rather than an F-Droid-managed key.
@@ -25,7 +25,7 @@ export your configuration now, so you can restore it after reinstalling:
    outside the app's own storage (e.g. Documents or Download). Use the encrypted
    export to include passwords and other credentials; an unencrypted export
    excludes them.
-3. After installing version 1.15.0, select **Import configuration** and choose
+3. After installing the new version, select **Import configuration** and choose
    the exported file.
 
 After the import, the app asks again for permission to access the log and
