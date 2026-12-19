@@ -96,7 +96,11 @@ dependencies {
     implementation 'androidx.preference:preference:1.2.1'
     //androidx.core:core:1.20.0 requires minsdk 24
     //noinspection GradleDependency
-    implementation 'androidx.core:core:1.19.1'
+    implementation('androidx.core:core') {
+        version {
+            strictly '1.19.1'
+        }
+    }
     implementation 'androidx.documentfile:documentfile:1.1.0'
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'com.google.guava:guava:33.8.0-android'
