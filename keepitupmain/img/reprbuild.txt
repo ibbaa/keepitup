@@ -1,0 +1,865 @@
+2026-12-24T21:18:40.195136Z 00O [0KRunning with gitlab-runner 19.8.0~pre.26.g50d9c9e6 (50d9c9e6)[0;m
+2026-12-24T21:18:40.195153Z 00O [0K  on k8s.saas-linux-medium-amd64.runners-manager.gitlab.com/default j8vTLRhES, system ID: r_AciPGw90H0kF[0;m
+2026-12-24T21:18:40.195155Z 00O [0K  UUID: 01a01aa6-2f91-7d2c-b24d-7e2d2752ac58[0;m
+2026-12-24T21:18:40.195162Z 00O [0K  feature flags: FF_USE_GIT_PROACTIVE_AUTH:true, FF_USE_JOB_ROUTER:true, FF_MACHINE_OPTIONS_EXPAND_ENV:true, FF_DOCKER_MACHINE_JSON_OUTPUT:true[0;m
+2026-12-24T21:18:40.195194Z 00O section_start:1798147120:prepare_executor
+[0K
+2026-12-24T21:18:40.195198Z 00O+[0K[36;1mPreparing the "docker+machine" executor[0;m[0;m
+2026-12-24T21:18:40.273631Z 00O [0KUsing Docker executor with image registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie ...[0;m
+2026-12-24T21:18:40.273672Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.8.0 )[0;m
+2026-12-24T21:18:40.273679Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6[0;m
+2026-12-24T21:18:40.274209Z 00O [0KPulling docker image us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6 ...[0;m
+2026-12-24T21:18:41.286897Z 00O [0KUsing docker image sha256:c0a0b81d30e1485ad812c2b0b74e47b33e6f47193ce2cb32ee47dd57108a1d63 for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6 with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:b3ab6109ceea09d4bcba33b61c8aabe632a1d9387e7d5967dc4230b3c5588787 ...[0;m
+2026-12-24T21:18:42.661388Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.8.0 )[0;m
+2026-12-24T21:18:42.661400Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6[0;m
+2026-12-24T21:18:42.662239Z 00O [0KUsing docker image sha256:c0a0b81d30e1485ad812c2b0b74e47b33e6f47193ce2cb32ee47dd57108a1d63 for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6 with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:b3ab6109ceea09d4bcba33b61c8aabe632a1d9387e7d5967dc4230b3c5588787 ...[0;m
+2026-12-24T21:18:42.662248Z 00O [0KUsing effective pull policy of [always] for container registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie[0;m
+2026-12-24T21:18:42.662696Z 00O [0KAuthenticating with credentials from job payload (GitLab Registry)[0;m
+2026-12-24T21:18:42.662706Z 00O [0KPulling docker image registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie ...[0;m
+2026-12-24T21:18:57.477598Z 00O [0KUsing docker image sha256:f3cc7c5c5ae444514e62deac3a4a20bd785e00acc03b66a89718a0eb338ca0bb for registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie with digest registry.gitlab.com/fdroid/fdroidserver@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2 ...[0;m
+2026-12-24T21:18:57.477679Z 00O section_end:1798147137:prepare_executor
+[0K
+2026-12-24T21:18:57.477812Z 00O+section_start:1798147137:prepare_script
+[0K
+2026-12-24T21:18:57.477817Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-12-24T21:18:57.477847Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.8.0 )[0;m
+2026-12-24T21:18:57.477854Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6[0;m
+2026-12-24T21:18:57.478912Z 00O [0KUsing docker image sha256:c0a0b81d30e1485ad812c2b0b74e47b33e6f47193ce2cb32ee47dd57108a1d63 for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:50d9c9e6 with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:b3ab6109ceea09d4bcba33b61c8aabe632a1d9387e7d5967dc4230b3c5588787 ...[0;m
+2026-12-24T21:18:57.478925Z 00O [0KUsing effective pull policy of [always] for container sha256:c0a0b81d30e1485ad812c2b0b74e47b33e6f47193ce2cb32ee47dd57108a1d63[0;m
+2026-12-24T21:19:03.275805Z 01O Running on runner-j8vtlrhes-project-56260309-concurrent-0 via runner-j8vtlrhes-s-l-m-amd64-1798147020-fa0db38c...
+2026-12-24T21:19:03.278769Z 01O Running on CPU: INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz (avx, avx2, avx512f)
+2026-12-24T21:19:03.385711Z 00O section_end:1798147143:prepare_script
+[0K
+2026-12-24T21:19:03.386011Z 00O+section_start:1798147143:get_sources
+[0K
+2026-12-24T21:19:03.386015Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-24T21:19:03.594998Z 01O [32;1mGitaly correlation ID: 1de50dac62ef4350833e937d3f4d9022[0;m
+2026-12-24T21:19:03.600416Z 01O [32;1mFetching changes with git depth set to 5000...[0;m
+2026-12-24T21:19:03.604586Z 01O Initialized empty Git repository in /builds/ibbaa/fdroiddata/.git/
+2026-12-24T21:19:03.606657Z 01O [32;1mCreated fresh repository.[0;m
+2026-12-24T21:19:19.629955Z 01O [32;1mChecking out 5861ddc8 as detached HEAD (ref is keepitup-test)...[0;m
+2026-12-24T21:19:29.293108Z 01O
+2026-12-24T21:19:29.293111Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-24T21:19:29.293113Z 01O [32;1m$ git remote set-url origin "${CI_REPOSITORY_URL}" || echo 'Not a git repository; skipping'[0;m
+2026-12-24T21:19:32.584037Z 00O section_end:1798147172:get_sources
+[0K
+2026-12-24T21:19:32.674713Z 00O+section_start:1798147172:restore_cache
+[0K
+2026-12-24T21:19:32.674722Z 00O+[0K[36;1mRestoring cache[0;m[0;m
+2026-12-24T21:19:32.941586Z 01O [32;1mChecking cache for fdroid build-protected...[0;m
+2026-12-24T21:19:32.991747Z 01E Using presigned URL for cache download            [0;m
+2026-12-24T21:19:33.056804Z 01E Selecting primary cache URL                       [0;m  alternate_modified[0;m=0001-01-01 00:00:00 +0000 UTC alternate_url[0;m=https://storage.googleapis.com/gitlab-com-runners-cache/project/56260309/fdroid%20build-protected primary_modified[0;m=0001-01-01 00:00:00 +0000 UTC primary_url[0;m=https://storage.googleapis.com/gitlab-com-runners-cache/project/56260309/36/369fa186f13321c66d752208a30bafb92c6147b422bb1fb32bd687a15d7016bc
+2026-12-24T21:19:33.083301Z 01E [0;33mWARNING: file does not exist                      [0;m
+2026-12-24T21:19:33.084633Z 01O [0;33mFailed to extract cache[0;m
+2026-12-24T21:19:33.187311Z 00O section_end:1798147173:restore_cache
+[0K
+2026-12-24T21:19:33.187814Z 00O+section_start:1798147173:step_script
+[0K
+2026-12-24T21:19:33.187821Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-24T21:19:33.187855Z 00O [0KUsing effective pull policy of [always] for container registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie[0;m
+2026-12-24T21:19:33.188589Z 00O [0KUsing docker image sha256:f3cc7c5c5ae444514e62deac3a4a20bd785e00acc03b66a89718a0eb338ca0bb for registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie with digest registry.gitlab.com/fdroid/fdroidserver@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2 ...[0;m
+2026-12-24T21:19:33.401762Z 01O [32;1m$ chown -R $(whoami) .[0;m
+2026-12-24T21:19:34.009634Z 01O [32;1m$ test -d build || mkdir build[0;m
+2026-12-24T21:19:34.009640Z 01O [32;1m$ if [ "$CI_PROJECT_PATH" = "fdroid/fdroiddata" ] && [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then # collapsed multi-line command[0;m
+2026-12-24T21:19:34.532363Z 01E From https://gitlab.com/fdroid/fdroiddata
+2026-12-24T21:19:34.532369Z 01E  * branch                master     -> FETCH_HEAD
+2026-12-24T21:19:34.532627Z 01E  * [new branch]          master     -> upstream/master
+2026-12-24T21:19:34.539736Z 01O [32;1m$ echo $TARGET_REF[0;m
+2026-12-24T21:19:34.539738Z 01O 6db7b0f3323478d3acea19544a565c5b9932d8c2
+2026-12-24T21:19:34.539739Z 01O [32;1m$ for f in $(git diff --name-only --diff-filter=d "${TARGET_REF}...${SOURCE_REF}" -- metadata/*.yml) $(git diff --name-only --diff-filter=d "${TARGET_REF}...${SOURCE_REF}" -- metadata/*/signatures); do # collapsed multi-line command[0;m
+2026-12-24T21:19:35.521020Z 01O diff --git a/metadata/net.ibbaa.keepitup.yml b/metadata/net.ibbaa.keepitup.yml
+2026-12-24T21:19:35.521025Z 01O index 160e6e838..a0a944fa2 100644
+2026-12-24T21:19:35.521027Z 01O --- a/metadata/net.ibbaa.keepitup.yml
+2026-12-24T21:19:35.521028Z 01O +++ b/metadata/net.ibbaa.keepitup.yml
+2026-12-24T21:19:35.521028Z 01O @@ -13,6 +13,7 @@ AutoName: Keep it up
+2026-12-24T21:19:35.521029Z 01O
+2026-12-24T21:19:35.521029Z 01O  RepoType: git
+2026-12-24T21:19:35.521030Z 01O  Repo: https://github.com/ibbaa/keepitup.git
+2026-12-24T21:19:35.521030Z 01O +Binaries: https://github.com/ibbaa/keepitup/releases/download/%v/keepitup-release.apk
+2026-12-24T21:19:35.521031Z 01O
+2026-12-24T21:19:35.521031Z 01O  Builds:
+2026-12-24T21:19:35.521031Z 01O    - versionName: 1.0.0
+2026-12-24T21:19:35.521031Z 01O @@ -192,12 +193,17 @@ Builds:
+2026-12-24T21:19:35.521032Z 01O
+2026-12-24T21:19:35.521032Z 01O    - versionName: 1.13.1
+2026-12-24T21:19:35.521032Z 01O      versionCode: 25
+2026-12-24T21:19:35.521032Z 01O -    commit: e5d6dce630e6cf293f451a119a3f5d63d1e19036
+2026-12-24T21:19:35.521033Z 01O +    commit: 5e0c0d515977c4152bd6c1250b7c4480740b4ee4
+2026-12-24T21:19:35.521033Z 01O      subdir: keepitupmain
+2026-12-24T21:19:35.521033Z 01O      gradle:
+2026-12-24T21:19:35.521034Z 01O        - yes
+2026-12-24T21:19:35.521034Z 01O +    binary: https://ibbaa.net/apk/keepitup/keepitup-release.apk
+2026-12-24T21:19:35.521034Z 01O +
+2026-12-24T21:19:35.521035Z 01O +AllowedAPKSigningKeys:
+2026-12-24T21:19:35.521035Z 01O +  - 8d006bf85e3d2d823939a107378358944178ed39e5ab534dbfa028f7cce1e3af
+2026-12-24T21:19:35.521035Z 01O +  - 00a6a77294c50d88fba26c7931f27ba8ef2e271b472486f3ce8bf9ce3603a348
+2026-12-24T21:19:35.521036Z 01O
+2026-12-24T21:19:35.521036Z 01O  AutoUpdateMode: Version
+2026-12-24T21:19:35.521036Z 01O  UpdateCheckMode: Tags
+2026-12-24T21:19:35.521037Z 01O  CurrentVersion: 1.13.1
+2026-12-24T21:19:35.521037Z 01O -CurrentVersionCode: 25
+2026-12-24T21:19:35.521037Z 01O +CurrentVersionCode: 25
+2026-12-24T21:19:35.521037Z 01O \ No newline at end of file
+2026-12-24T21:19:35.527318Z 01O [32;1m$ test -n "$(printf "$CHANGED" | tr -d '[:space:]')" || { echo "no packages need processing, exiting"; exit 0; }[0;m
+2026-12-24T21:19:35.529056Z 01O [32;1m$ apt-get update[0;m
+2026-12-24T21:19:35.618531Z 01O Get:1 https://deb.debian.org/debian trixie InRelease [140 kB]
+2026-12-24T21:19:35.632713Z 01O Get:2 https://security.debian.org/debian-security trixie-security InRelease [43.4 kB]
+2026-12-24T21:19:35.656525Z 01O Get:3 https://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+2026-12-24T21:19:35.670849Z 01O Get:4 https://deb.debian.org/debian trixie-backports InRelease [54.0 kB]
+2026-12-24T21:19:35.682442Z 01O Get:5 https://security.debian.org/debian-security trixie-security/main amd64 Packages [322 kB]
+2026-12-24T21:19:35.684531Z 01O Get:6 https://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+2026-12-24T21:19:35.771713Z 01O Get:7 https://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+2026-12-24T21:19:35.773513Z 01O Get:8 https://deb.debian.org/debian trixie-backports/main amd64 Packages [337 kB]
+2026-12-24T21:19:36.579532Z 01O Fetched 10.6 MB in 1s (10.3 MB/s)
+2026-12-24T21:19:36.579539Z 01O Reading package lists...
+2026-12-24T21:19:37.196779Z 01O [32;1m$ apt-get dist-upgrade[0;m
+2026-12-24T21:19:37.203135Z 01O Reading package lists...
+2026-12-24T21:19:37.822264Z 01O Building dependency tree...
+2026-12-24T21:19:37.957579Z 01O Reading state information...
+2026-12-24T21:19:38.004377Z 01O Calculating upgrade...
+2026-12-24T21:19:38.262379Z 01O The following packages will be upgraded:
+2026-12-24T21:19:38.262385Z 01O   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-24T21:19:38.262394Z 01O   dbus-user-session libc-bin libc6 libdbus-1-3 libde265-0 libheif-plugin-dav1d
+2026-12-24T21:19:38.263056Z 01O   libheif-plugin-libde265 libheif1 libssl3t64 login.defs openssl
+2026-12-24T21:19:38.263140Z 01O   openssl-provider-legacy passwd sudo
+2026-12-24T21:19:38.363250Z 01O 19 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+2026-12-24T21:19:38.363256Z 01O Need to get 13.1 MB of archives.
+2026-12-24T21:19:38.363258Z 01O After this operation, 130 kB of additional disk space will be used.
+2026-12-24T21:19:38.363259Z 01O Get:1 https://security.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+2026-12-24T21:19:38.457419Z 01O Get:2 https://security.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+2026-12-24T21:19:38.458695Z 01O Get:3 https://security.debian.org/debian-security trixie-security/main amd64 dbus-session-bus-common all 1.16.6-0+deb13u1 [55.1 kB]
+2026-12-24T21:19:38.458820Z 01O Get:4 https://security.debian.org/debian-security trixie-security/main amd64 dbus-user-session amd64 1.16.6-0+deb13u1 [55.0 kB]
+2026-12-24T21:19:38.459347Z 01O Get:5 https://security.debian.org/debian-security trixie-security/main amd64 dbus-daemon amd64 1.16.6-0+deb13u1 [162 kB]
+2026-12-24T21:19:38.460063Z 01O Get:6 https://security.debian.org/debian-security trixie-security/main amd64 dbus-bin amd64 1.16.6-0+deb13u1 [82.9 kB]
+2026-12-24T21:19:38.460622Z 01O Get:7 https://security.debian.org/debian-security trixie-security/main amd64 dbus-system-bus-common all 1.16.6-0+deb13u1 [56.4 kB]
+2026-12-24T21:19:38.461035Z 01O Get:8 https://security.debian.org/debian-security trixie-security/main amd64 dbus amd64 1.16.6-0+deb13u1 [74.3 kB]
+2026-12-24T21:19:38.474832Z 01O Get:9 https://security.debian.org/debian-security trixie-security/main amd64 libdbus-1-3 amd64 1.16.6-0+deb13u1 [181 kB]
+2026-12-24T21:19:38.475776Z 01O Get:10 https://security.debian.org/debian-security trixie-security/main amd64 openssl-provider-legacy amd64 3.5.10-1~deb13u1 [326 kB]
+2026-12-24T21:19:38.479915Z 01O Get:11 https://security.debian.org/debian-security trixie-security/main amd64 libssl3t64 amd64 3.5.10-1~deb13u1 [2472 kB]
+2026-12-24T21:19:38.504665Z 01O Get:12 https://security.debian.org/debian-security trixie-security/main amd64 sudo amd64 1.9.16p2-3+deb13u9 [2089 kB]
+2026-12-24T21:19:38.524650Z 01O Get:13 https://security.debian.org/debian-security trixie-security/main amd64 login.defs all 1:4.17.5-0+deb13u1 [186 kB]
+2026-12-24T21:19:38.525163Z 01O Get:14 https://security.debian.org/debian-security trixie-security/main amd64 passwd amd64 1:4.17.5-0+deb13u1 [1227 kB]
+2026-12-24T21:19:38.540520Z 01O Get:15 https://security.debian.org/debian-security trixie-security/main amd64 libde265-0 amd64 1.1.3-0+deb13u1 [202 kB]
+2026-12-24T21:19:38.542335Z 01O Get:16 https://security.debian.org/debian-security trixie-security/main amd64 libheif-plugin-dav1d amd64 1.23.7-2~deb13u1 [24.2 kB]
+2026-12-24T21:19:38.556175Z 01O Get:17 https://security.debian.org/debian-security trixie-security/main amd64 libheif1 amd64 1.23.7-2~deb13u1 [846 kB]
+2026-12-24T21:19:38.558143Z 01O Get:18 https://security.debian.org/debian-security trixie-security/main amd64 libheif-plugin-libde265 amd64 1.23.7-2~deb13u1 [21.8 kB]
+2026-12-24T21:20:08.628344Z 01O Get:19 https://security.debian.org/debian-security trixie-security/main amd64 openssl amd64 3.5.10-1~deb13u1 [1524 kB]
+2026-12-24T21:20:09.445574Z 01O Preconfiguring packages ...
+2026-12-24T21:20:09.498373Z 01O Fetched 13.1 MB in 30s (430 kB/s)
+2026-12-24T21:20:09.545669Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:09.546445Z 01O Preparing to unpack .../libc6_2.41-12+deb13u6_amd64.deb ...
+2026-12-24T21:20:09.648858Z 01O Unpacking libc6:amd64 (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+2026-12-24T21:20:10.320327Z 01O Setting up libc6:amd64 (2.41-12+deb13u6) ...
+2026-12-24T21:20:10.443574Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:10.444403Z 01O Preparing to unpack .../libc-bin_2.41-12+deb13u6_amd64.deb ...
+2026-12-24T21:20:10.453208Z 01O Unpacking libc-bin (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+2026-12-24T21:20:10.556674Z 01O Setting up libc-bin (2.41-12+deb13u6) ...
+2026-12-24T21:20:10.636524Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:10.637372Z 01O Preparing to unpack .../0-dbus-session-bus-common_1.16.6-0+deb13u1_all.deb ...
+2026-12-24T21:20:10.646306Z 01O Unpacking dbus-session-bus-common (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.682869Z 01O Preparing to unpack .../1-dbus-user-session_1.16.6-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:10.691824Z 01O Unpacking dbus-user-session (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.731584Z 01O Preparing to unpack .../2-dbus-daemon_1.16.6-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:10.740024Z 01O Unpacking dbus-daemon (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.783706Z 01O Preparing to unpack .../3-dbus-bin_1.16.6-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:10.791650Z 01O Unpacking dbus-bin (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.834614Z 01O Preparing to unpack .../4-dbus-system-bus-common_1.16.6-0+deb13u1_all.deb ...
+2026-12-24T21:20:10.842408Z 01O Unpacking dbus-system-bus-common (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.895709Z 01O Preparing to unpack .../5-dbus_1.16.6-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:10.906906Z 01O Unpacking dbus (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:10.958324Z 01O Preparing to unpack .../6-libdbus-1-3_1.16.6-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:10.968863Z 01O Unpacking libdbus-1-3:amd64 (1.16.6-0+deb13u1) over (1.16.2-2) ...
+2026-12-24T21:20:11.009080Z 01O Preparing to unpack .../7-openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb ...
+2026-12-24T21:20:11.016921Z 01O Unpacking openssl-provider-legacy (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+2026-12-24T21:20:11.082883Z 01O Setting up openssl-provider-legacy (3.5.10-1~deb13u1) ...
+2026-12-24T21:20:11.134428Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:11.135231Z 01O Preparing to unpack .../libssl3t64_3.5.10-1~deb13u1_amd64.deb ...
+2026-12-24T21:20:11.143677Z 01O Unpacking libssl3t64:amd64 (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+2026-12-24T21:20:11.306375Z 01O Setting up libssl3t64:amd64 (3.5.10-1~deb13u1) ...
+2026-12-24T21:20:11.364018Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:11.364826Z 01O Preparing to unpack .../sudo_1.9.16p2-3+deb13u9_amd64.deb ...
+2026-12-24T21:20:11.377035Z 01O Unpacking sudo (1.9.16p2-3+deb13u9) over (1.9.16p2-3+deb13u5) ...
+2026-12-24T21:20:11.491974Z 01O Preparing to unpack .../login.defs_1%3a4.17.5-0+deb13u1_all.deb ...
+2026-12-24T21:20:11.500566Z 01O Unpacking login.defs (1:4.17.5-0+deb13u1) over (1:4.17.4-2+deb13u1) ...
+2026-12-24T21:20:11.540820Z 01O Setting up login.defs (1:4.17.5-0+deb13u1) ...
+2026-12-24T21:20:11.599642Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:11.600475Z 01O Preparing to unpack .../passwd_1%3a4.17.5-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:11.619365Z 01O Unpacking passwd (1:4.17.5-0+deb13u1) over (1:4.17.4-2+deb13u1) ...
+2026-12-24T21:20:11.732721Z 01O Setting up passwd (1:4.17.5-0+deb13u1) ...
+2026-12-24T21:20:11.811273Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:11.812126Z 01O Preparing to unpack .../libde265-0_1.1.3-0+deb13u1_amd64.deb ...
+2026-12-24T21:20:11.821530Z 01O Unpacking libde265-0:amd64 (1.1.3-0+deb13u1) over (1.0.15-1+deb13u2) ...
+2026-12-24T21:20:11.862503Z 01O Preparing to unpack .../libheif-plugin-dav1d_1.23.7-2~deb13u1_amd64.deb ...
+2026-12-24T21:20:11.871525Z 01O Unpacking libheif-plugin-dav1d:amd64 (1.23.7-2~deb13u1) over (1.23.6-2~deb13u1) ...
+2026-12-24T21:20:11.913540Z 01O Preparing to unpack .../libheif1_1.23.7-2~deb13u1_amd64.deb ...
+2026-12-24T21:20:11.922016Z 01O Unpacking libheif1:amd64 (1.23.7-2~deb13u1) over (1.23.6-2~deb13u1) ...
+2026-12-24T21:20:11.996915Z 01O Preparing to unpack .../libheif-plugin-libde265_1.23.7-2~deb13u1_amd64.deb ...
+2026-12-24T21:20:12.005132Z 01O Unpacking libheif-plugin-libde265:amd64 (1.23.7-2~deb13u1) over (1.23.6-2~deb13u1) ...
+2026-12-24T21:20:12.042227Z 01O Preparing to unpack .../openssl_3.5.10-1~deb13u1_amd64.deb ...
+2026-12-24T21:20:12.050588Z 01O Unpacking openssl (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+2026-12-24T21:20:12.142160Z 01O Setting up libdbus-1-3:amd64 (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.151435Z 01O Setting up sudo (1.9.16p2-3+deb13u9) ...
+2026-12-24T21:20:12.196516Z 01E invoke-rc.d: could not determine current runlevel
+2026-12-24T21:20:12.199559Z 01E invoke-rc.d: policy-rc.d denied execution of restart.
+2026-12-24T21:20:12.203784Z 01O Setting up dbus-session-bus-common (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.211336Z 01O Setting up dbus-system-bus-common (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.223704Z 01O Setting up libde265-0:amd64 (1.1.3-0+deb13u1) ...
+2026-12-24T21:20:12.230743Z 01O Setting up openssl (3.5.10-1~deb13u1) ...
+2026-12-24T21:20:12.242129Z 01O Setting up dbus-bin (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.249852Z 01O Setting up dbus-daemon (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.264559Z 01O Setting up dbus-user-session (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.274317Z 01O Setting up dbus (1.16.6-0+deb13u1) ...
+2026-12-24T21:20:12.287704Z 01E A reboot may be required to replace a running dbus-daemon.
+2026-12-24T21:20:12.287706Z 01E Please reboot the system when convenient.
+2026-12-24T21:20:12.301551Z 01E invoke-rc.d: could not determine current runlevel
+2026-12-24T21:20:12.304611Z 01E invoke-rc.d: policy-rc.d denied execution of start.
+2026-12-24T21:20:12.308499Z 01O Setting up libheif-plugin-dav1d:amd64 (1.23.7-2~deb13u1) ...
+2026-12-24T21:20:12.316300Z 01O Setting up libheif1:amd64 (1.23.7-2~deb13u1) ...
+2026-12-24T21:20:12.323811Z 01O Setting up libheif-plugin-libde265:amd64 (1.23.7-2~deb13u1) ...
+2026-12-24T21:20:12.331130Z 01O Processing triggers for libc-bin (2.41-12+deb13u6) ...
+2026-12-24T21:20:12.346413Z 01O Processing triggers for systemd (257.13-1~deb13u1) ...
+2026-12-24T21:20:12.372080Z 01O [32;1m$ test -n "$fdroidserver" || source /etc/profile.d/bsenv.sh[0;m
+2026-12-24T21:20:12.372125Z 01O [32;1m$ sdkmanager "platform-tools" "build-tools;31.0.0"[0;m
+2026-12-24T21:20:14.378917Z 01O Downloading https://f-droid.github.io/android-sdk-transparency-log/signed/checksums.json.asc into /root/.cache/sdkmanager/checksums.json.asc
+2026-12-24T21:20:14.378923Z 01O Downloading https://f-droid.github.io/android-sdk-transparency-log/signed/checksums.json into /root/.cache/sdkmanager/checksums.json
+2026-12-24T21:20:14.378924Z 01O Downloading https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip into /root/.cache/sdkmanager/platform-tools_r37.0.1-linux.zip
+2026-12-24T21:20:14.378925Z 01O Unzipping to /tmp/.sdkmanager-zt2ev0uv
+2026-12-24T21:20:14.378926Z 01O Installing into /opt/android-sdk/platform-tools
+2026-12-24T21:20:14.378926Z 01O Downloading https://dl.google.com/android/repository/build-tools_r31-linux.zip into /root/.cache/sdkmanager/build-tools_r31-linux.zip
+2026-12-24T21:20:14.378927Z 01O Unzipping to /tmp/.sdkmanager-zvjej8z5
+2026-12-24T21:20:14.378928Z 01O Installing into /opt/android-sdk/build-tools/31.0.0
+2026-12-24T21:20:14.404991Z 01O [32;1m$ rm -rf $fdroidserver[0;m
+2026-12-24T21:20:14.405949Z 01O [32;1m$ git clone --shallow-since=2026-07-13 https://gitlab.com/fdroid/fdroidserver.git $fdroidserver[0;m
+2026-12-24T21:20:14.407180Z 01E Cloning into '/home/vagrant/fdroidserver'...
+2026-12-24T21:20:15.575254Z 01O [32;1m$ git -C $fdroidserver config transfer.fsckObjects true[0;m
+2026-12-24T21:20:15.576931Z 01O [32;1m$ git -C $fdroidserver checkout -B master a35fdfddd9c66823987a410566a6101186e39c84[0;m
+2026-12-24T21:20:15.661397Z 01E Reset branch 'master'
+2026-12-24T21:20:15.663178Z 01O Your branch is behind 'origin/master' by 160 commits, and can be fast-forwarded.
+2026-12-24T21:20:15.663179Z 01O   (use "git pull" to update your local branch)
+2026-12-24T21:20:15.663797Z 01O [32;1m$ git -C $fdroidserver pull origin master --ff-only[0;m
+2026-12-24T21:20:16.170870Z 01E From https://gitlab.com/fdroid/fdroidserver
+2026-12-24T21:20:16.170876Z 01E  * branch            master     -> FETCH_HEAD
+2026-12-24T21:20:16.262323Z 01O Updating a35fdfd..08c94c9
+2026-12-24T21:20:16.262328Z 01O Fast-forward
+2026-12-24T21:20:16.322135Z 01O  .gitlab-ci.yml                             |   10 +-
+2026-12-24T21:20:16.322142Z 01O  MANIFEST.in                                |    3 +
+2026-12-24T21:20:16.322144Z 01O  fdroidserver/__main__.py                   |   10 +
+2026-12-24T21:20:16.322144Z 01O  fdroidserver/build.py                      |    1 +
+2026-12-24T21:20:16.322145Z 01O  fdroidserver/build_local_run.py            |   47 +-
+2026-12-24T21:20:16.322145Z 01O  fdroidserver/common.py                     |    8 +-
+2026-12-24T21:20:16.322146Z 01O  fdroidserver/index.py                      |   25 +-
+2026-12-24T21:20:16.322146Z 01O  fdroidserver/lint.py                       |   49 +
+2026-12-24T21:20:16.322146Z 01O  fdroidserver/make_source_tarball.py        |    7 +-
+2026-12-24T21:20:16.322147Z 01O  fdroidserver/net.py                        |    2 +-
+2026-12-24T21:20:16.322147Z 01O  fdroidserver/scanner.py                    |   18 +-
+2026-12-24T21:20:16.322147Z 01O  fdroidserver/update.py                     |   24 +-
+2026-12-24T21:20:16.322148Z 01O  fdroidserver/verify_binary.py              |  185 ++++
+2026-12-24T21:20:16.322148Z 01O  locale/ar/LC_MESSAGES/fdroidserver.po      | 1026 +++++++++----------
+2026-12-24T21:20:16.322149Z 01O  locale/az/LC_MESSAGES/fdroidserver.po      |  427 ++++----
+2026-12-24T21:20:16.322149Z 01O  locale/ba/LC_MESSAGES/fdroidserver.po      |  135 ++-
+2026-12-24T21:20:16.322150Z 01O  locale/be/LC_MESSAGES/fdroidserver.po      |  429 ++++----
+2026-12-24T21:20:16.322150Z 01O  locale/bg/LC_MESSAGES/fdroidserver.po      |  387 ++++---
+2026-12-24T21:20:16.322150Z 01O  locale/bn/LC_MESSAGES/fdroidserver.po      | 1534 ++++++++++++++--------------
+2026-12-24T21:20:16.322151Z 01O  locale/bo/LC_MESSAGES/fdroidserver.po      |  128 ++-
+2026-12-24T21:20:16.322151Z 01O  locale/ca/LC_MESSAGES/fdroidserver.po      |  171 +++-
+2026-12-24T21:20:16.322151Z 01O  locale/cs/LC_MESSAGES/fdroidserver.po      |  138 ++-
+2026-12-24T21:20:16.322152Z 01O  locale/cy/LC_MESSAGES/fdroidserver.po      |  364 +++----
+2026-12-24T21:20:16.322176Z 01O  locale/de/LC_MESSAGES/fdroidserver.po      |  136 ++-
+2026-12-24T21:20:16.322176Z 01O  locale/el/LC_MESSAGES/fdroidserver.po      |  384 ++++---
+2026-12-24T21:20:16.322177Z 01O  locale/en_GB/LC_MESSAGES/fdroidserver.po   | 1490 +++++++++++++--------------
+2026-12-24T21:20:16.322177Z 01O  locale/es/LC_MESSAGES/fdroidserver.po      |  147 ++-
+2026-12-24T21:20:16.322178Z 01O  locale/es_AR/LC_MESSAGES/fdroidserver.po   |  372 +++----
+2026-12-24T21:20:16.322178Z 01O  locale/es_MX/LC_MESSAGES/fdroidserver.po   |  369 +++----
+2026-12-24T21:20:16.322178Z 01O  locale/eu/LC_MESSAGES/fdroidserver.po      |  372 ++++---
+2026-12-24T21:20:16.322179Z 01O  locale/fa/LC_MESSAGES/fdroidserver.po      | 1369 ++++++++++++-------------
+2026-12-24T21:20:16.322179Z 01O  locale/fdroidserver.pot                    |  103 +-
+2026-12-24T21:20:16.322179Z 01O  locale/fi/LC_MESSAGES/fdroidserver.po      |  432 ++++----
+2026-12-24T21:20:16.322180Z 01O  locale/fr/LC_MESSAGES/fdroidserver.po      |  154 ++-
+2026-12-24T21:20:16.322180Z 01O  locale/fy/LC_MESSAGES/fdroidserver.po      |  364 +++----
+2026-12-24T21:20:16.322180Z 01O  locale/ga/LC_MESSAGES/fdroidserver.po      |  141 ++-
+2026-12-24T21:20:16.322181Z 01O  locale/he/LC_MESSAGES/fdroidserver.po      | 1428 +++++++++++++-------------
+2026-12-24T21:20:16.322181Z 01O  locale/hi/LC_MESSAGES/fdroidserver.po      |  380 ++++---
+2026-12-24T21:20:16.322182Z 01O  locale/hu/LC_MESSAGES/fdroidserver.po      |  117 ++-
+2026-12-24T21:20:16.322182Z 01O  locale/id/LC_MESSAGES/fdroidserver.po      |  569 +++++------
+2026-12-24T21:20:16.322182Z 01O  locale/it/LC_MESSAGES/fdroidserver.po      |  138 ++-
+2026-12-24T21:20:16.322183Z 01O  locale/ja/LC_MESSAGES/fdroidserver.po      |  139 ++-
+2026-12-24T21:20:16.322183Z 01O  locale/kab/LC_MESSAGES/fdroidserver.po     |  377 ++++---
+2026-12-24T21:20:16.322183Z 01O  locale/ko/LC_MESSAGES/fdroidserver.po      |  128 ++-
+2026-12-24T21:20:16.322184Z 01O  locale/lv/LC_MESSAGES/fdroidserver.po      |  385 ++++---
+2026-12-24T21:20:16.322184Z 01O  locale/ml/LC_MESSAGES/fdroidserver.po      |  364 +++----
+2026-12-24T21:20:16.322185Z 01O  locale/nb_NO/LC_MESSAGES/fdroidserver.po   |  203 ++--
+2026-12-24T21:20:16.322185Z 01O  locale/nl/LC_MESSAGES/fdroidserver.po      |  143 ++-
+2026-12-24T21:20:16.322185Z 01O  locale/nn/LC_MESSAGES/fdroidserver.po      |  386 ++++---
+2026-12-24T21:20:16.322186Z 01O  locale/pa/LC_MESSAGES/fdroidserver.po      |  364 +++----
+2026-12-24T21:20:16.322186Z 01O  locale/pick-complete-translations.py       |    2 +-
+2026-12-24T21:20:16.322186Z 01O  locale/pl/LC_MESSAGES/fdroidserver.po      |  240 +++--
+2026-12-24T21:20:16.322187Z 01O  locale/pt/LC_MESSAGES/fdroidserver.po      |  135 ++-
+2026-12-24T21:20:16.322187Z 01O  locale/pt_BR/LC_MESSAGES/fdroidserver.po   |  155 ++-
+2026-12-24T21:20:16.322187Z 01O  locale/pt_PT/LC_MESSAGES/fdroidserver.po   |  231 +++--
+2026-12-24T21:20:16.322188Z 01O  locale/ro/LC_MESSAGES/fdroidserver.po      |  136 ++-
+2026-12-24T21:20:16.322188Z 01O  locale/ru/LC_MESSAGES/fdroidserver.po      |  210 ++--
+2026-12-24T21:20:16.322188Z 01O  locale/sk/LC_MESSAGES/fdroidserver.po      |  399 ++++----
+2026-12-24T21:20:16.322189Z 01O  locale/sq/LC_MESSAGES/fdroidserver.po      |  144 ++-
+2026-12-24T21:20:16.322189Z 01O  locale/sr/LC_MESSAGES/fdroidserver.po      |  134 ++-
+2026-12-24T21:20:16.322189Z 01O  locale/sv/LC_MESSAGES/fdroidserver.po      | 1392 +++++++++++++------------
+2026-12-24T21:20:16.322190Z 01O  locale/sw/LC_MESSAGES/fdroidserver.po      |  106 +-
+2026-12-24T21:20:16.322190Z 01O  locale/ta/LC_MESSAGES/fdroidserver.po      |  384 ++++---
+2026-12-24T21:20:16.322191Z 01O  locale/tr/LC_MESSAGES/fdroidserver.po      |  144 ++-
+2026-12-24T21:20:16.322191Z 01O  locale/tzm/LC_MESSAGES/fdroidserver.po     |  364 +++----
+2026-12-24T21:20:16.322191Z 01O  locale/ug/LC_MESSAGES/fdroidserver.po      |  364 +++----
+2026-12-24T21:20:16.322192Z 01O  locale/uk/LC_MESSAGES/fdroidserver.po      |  148 ++-
+2026-12-24T21:20:16.322192Z 01O  locale/zh_Hans/LC_MESSAGES/fdroidserver.po |  159 ++-
+2026-12-24T21:20:16.322205Z 01O  locale/zh_Hant/LC_MESSAGES/fdroidserver.po |  136 ++-
+2026-12-24T21:20:16.322206Z 01O  pyproject.toml                             |    1 -
+2026-12-24T21:20:16.322206Z 01O  tests/gradle-maven-blocks.yaml             |    5 +
+2026-12-24T21:20:16.322215Z 01O  tests/test_api.py                          |   19 +-
+2026-12-24T21:20:16.322216Z 01O  tests/test_build.py                        |   33 +-
+2026-12-24T21:20:16.322216Z 01O  tests/test_build_local_run.py              |   36 +
+2026-12-24T21:20:16.322217Z 01O  tests/test_common.py                       |  184 ++--
+2026-12-24T21:20:16.322217Z 01O  tests/test_index.py                        |   37 +-
+2026-12-24T21:20:16.322217Z 01O  tests/test_install_ndk.py                  |    2 +-
+2026-12-24T21:20:16.322218Z 01O  tests/test_integration.py                  |    8 +-
+2026-12-24T21:20:16.322218Z 01O  tests/test_lint.py                         |   81 ++
+2026-12-24T21:20:16.322218Z 01O  tests/test_make_source_tarball.py          |   99 ++
+2026-12-24T21:20:16.322219Z 01O  tests/test_net.py                          |   13 +-
+2026-12-24T21:20:16.322219Z 01O  tests/test_scanner.py                      |   42 +
+2026-12-24T21:20:16.322219Z 01O  tests/test_update.py                       |   38 +
+2026-12-24T21:20:16.322220Z 01O  tests/test_verify_binary.py                |  113 ++
+2026-12-24T21:20:16.322220Z 01O  84 files changed, 12250 insertions(+), 9526 deletions(-)
+2026-12-24T21:20:16.322220Z 01O  create mode 100644 fdroidserver/verify_binary.py
+2026-12-24T21:20:16.322221Z 01O  create mode 100644 tests/test_build_local_run.py
+2026-12-24T21:20:16.322221Z 01O  create mode 100755 tests/test_make_source_tarball.py
+2026-12-24T21:20:16.322221Z 01O  create mode 100644 tests/test_verify_binary.py
+2026-12-24T21:20:16.323209Z 01O [32;1m$ export PATH="$fdroidserver:$PATH"[0;m
+2026-12-24T21:20:16.323210Z 01O [32;1m$ export PYTHONPATH="$fdroidserver:$fdroidserver/examples"[0;m
+2026-12-24T21:20:16.323210Z 01O [32;1m$ export PYTHONUNBUFFERED=true[0;m
+2026-12-24T21:20:16.323211Z 01O [32;1m$ export serverwebroot=/tmp[0;m
+2026-12-24T21:20:16.323211Z 01O [32;1m$ git -C $home_vagrant/gradlew-fdroid pull[0;m
+2026-12-24T21:20:16.864900Z 01O Already up to date.
+2026-12-24T21:20:16.865215Z 01O [32;1m$ export CODEQUALITY_DIR=$HOME/codequality[0;m
+2026-12-24T21:20:16.865216Z 01O [32;1m$ mkdir -p $CODEQUALITY_DIR[0;m
+2026-12-24T21:20:16.866568Z 01O [32;1m$ git -C /tmp/ clone https://gitlab.com/fdroid/fdroid-bootstrap-buildserver.git[0;m
+2026-12-24T21:20:16.867653Z 01E Cloning into 'fdroid-bootstrap-buildserver'...
+2026-12-24T21:20:17.586605Z 01O [32;1m$ export BOOTSTRAP_BUILDSERVER=/tmp/fdroid-bootstrap-buildserver[0;m
+2026-12-24T21:20:17.586610Z 01O [32;1m$ git -C $BOOTSTRAP_BUILDSERVER config transfer.fsckObjects true[0;m
+2026-12-24T21:20:17.588230Z 01O [32;1m$ git -C $BOOTSTRAP_BUILDSERVER checkout -B master b33507043e6750065745dd2d8c35d3bb5c633c11[0;m
+2026-12-24T21:20:17.591136Z 01E Reset branch 'master'
+2026-12-24T21:20:17.591278Z 01O Your branch is up to date with 'origin/master'.
+2026-12-24T21:20:17.591535Z 01O [32;1m$ git -C $BOOTSTRAP_BUILDSERVER pull origin master --ff-only[0;m
+2026-12-24T21:20:18.141790Z 01E From https://gitlab.com/fdroid/fdroid-bootstrap-buildserver
+2026-12-24T21:20:18.141796Z 01E  * branch            master     -> FETCH_HEAD
+2026-12-24T21:20:18.148547Z 01O Already up to date.
+2026-12-24T21:20:18.148949Z 01O [32;1m$ cp $BOOTSTRAP_BUILDSERVER/roles/production_hardening/files/gitconfig $CI_PROJECT_DIR/../.gitconfig[0;m
+2026-12-24T21:20:18.150563Z 01O [32;1m$ for d in logs tmp unsigned $home_vagrant/.android $home_vagrant/.gradle $home_vagrant/metadata; do test -d $d || mkdir $d; chown -R vagrant $d; done[0;m
+2026-12-24T21:20:18.163917Z 01O [32;1m$ ln -s $home_vagrant/.gradle $CI_PROJECT_DIR/.gradle[0;m
+2026-12-24T21:20:18.164873Z 01O [32;1m$ ln -s $CI_PROJECT_DIR/tmp $home_vagrant/tmp[0;m
+2026-12-24T21:20:18.165754Z 01O [32;1m$ ln -s $CI_PROJECT_DIR/srclibs $home_vagrant/srclibs[0;m
+2026-12-24T21:20:18.166696Z 01O [32;1m$ sysctl fs.inotify.max_user_watches=524288 || true[0;m
+2026-12-24T21:20:18.167466Z 01O fs.inotify.max_user_watches = 524288
+2026-12-24T21:20:18.167591Z 01O [32;1m$ export GRADLE_USER_HOME=$home_vagrant/.gradle[0;m
+2026-12-24T21:20:18.167933Z 01O [32;1m$ export fdroid="sudo --preserve-env --user vagrant env PATH=$fdroidserver:$(sudo --user vagrant -i printenv PATH) env PYTHONPATH=$fdroidserver:$fdroidserver/examples env PYTHONUNBUFFERED=true env TERM=$TERM env HOME=$home_vagrant fdroid"[0;m
+2026-12-24T21:20:18.180394Z 01O [32;1m$ export keystorepass='r9aquRHYoI8+dYz6jKrLntQ5/NJNASFBacJh7Jv2BlI='[0;m
+2026-12-24T21:20:18.180397Z 01O [32;1m$ export keypass='r9aquRHYoI8+dYz6jKrLntQ5/NJNASFBacJh7Jv2BlI='[0;m
+2026-12-24T21:20:18.180397Z 01O [32;1m$ export keystore=$fdroidserver/tests/keystore.jks[0;m
+2026-12-24T21:20:18.180398Z 01O [32;1m$ keytool -changealias -alias sova -destalias ciarang -keystore $keystore -storepass:env keystorepass -keypass:env keypass[0;m
+2026-12-24T21:20:18.358011Z 01E
+2026-12-24T21:20:18.358017Z 01E Warning:
+2026-12-24T21:20:18.358018Z 01E The JKS keystore uses a proprietary format. It is recommended to migrate to PKCS12 which is an industry standard format using "keytool -importkeystore -srckeystore /home/vagrant/fdroidserver/tests/keystore.jks -destkeystore /home/vagrant/fdroidserver/tests/keystore.jks -deststoretype pkcs12".
+2026-12-24T21:20:18.372684Z 01O [32;1m$ APPS="$(./tools/find-changed-builds.py)"[0;m
+2026-12-24T21:20:18.452014Z 01O [32;1m$ if [[ -z "$APPS" ]]; then exit 0; fi[0;m
+2026-12-24T21:20:18.452019Z 01O [32;1m$ for build in $APPS; do # collapsed multi-line command[0;m
+2026-12-24T21:20:18.452032Z 01E ++ apt-get install sudo
+2026-12-24T21:20:18.458523Z 01O Reading package lists...
+2026-12-24T21:20:19.054548Z 01O Building dependency tree...
+2026-12-24T21:20:19.187617Z 01O Reading state information...
+2026-12-24T21:20:19.380011Z 01O sudo is already the newest version (1.9.16p2-3+deb13u9).
+2026-12-24T21:20:19.380018Z 01O 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+2026-12-24T21:20:19.380551Z 01E ++ apt-get install -y openjdk-21-jdk-headless
+2026-12-24T21:20:19.387078Z 01O Reading package lists...
+2026-12-24T21:20:20.001299Z 01O Building dependency tree...
+2026-12-24T21:20:20.133133Z 01O Reading state information...
+2026-12-24T21:20:20.335744Z 01O openjdk-21-jdk-headless is already the newest version (21.0.13.1+2-1~deb13u1).
+2026-12-24T21:20:20.335747Z 01O openjdk-21-jdk-headless set to manually installed.
+2026-12-24T21:20:20.335748Z 01O 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+2026-12-24T21:20:20.336158Z 01E ++ update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+2026-12-24T21:20:20.340437Z 01E ++ cp -R /builds/ibbaa/fdroiddata/build /home/vagrant/build
+2026-12-24T21:20:20.362931Z 01E ++ appid=net.ibbaa.keepitup
+2026-12-24T21:20:20.362934Z 01E ++ '[' -d metadata/net.ibbaa.keepitup ']'
+2026-12-24T21:20:20.362935Z 01E ++ cp -R metadata/net.ibbaa.keepitup.yml /home/vagrant/metadata
+2026-12-24T21:20:20.364309Z 01E ++ chown -R vagrant /home/vagrant /builds/ibbaa/fdroiddata
+2026-12-24T21:20:21.192947Z 01E ++ pushd /home/vagrant
+2026-12-24T21:20:21.192953Z 01E ++ ln -s /builds/ibbaa/fdroiddata /home/vagrant/fdroiddata
+2026-12-24T21:20:21.192962Z 01O /home/vagrant /builds/ibbaa/fdroiddata
+2026-12-24T21:20:21.194270Z 01E ++ ln -s /builds/ibbaa/fdroiddata/../.gitconfig /home/vagrant/.gitconfig
+2026-12-24T21:20:21.195379Z 01E ++ sudo --preserve-env --user vagrant env PATH=/home/vagrant/fdroidserver:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/opt/android-sdk/tools:/opt/android-sdk/platform-tools env PYTHONPATH=/home/vagrant/fdroidserver:/home/vagrant/fdroidserver/examples env PYTHONUNBUFFERED=true env TERM=dumb env HOME=/home/vagrant fdroid fetchsrclibs net.ibbaa.keepitup:25 --verbose
+2026-12-24T21:20:21.566296Z 01E 2026-12-24 21:20:21,565 DEBUG: Getting git vcs interface for https://github.com/ibbaa/keepitup.git
+2026-12-24T21:20:21.566533Z 01E 2026-12-24 21:20:21,566 DEBUG: > git -c core.askpass=/bin/true -c core.sshCommand=/bin/false -c url.https://.insteadOf=ssh:// -c url.https://u:p@bitbucket.org/.insteadOf=git@bitbucket.org: -c url.https://u:p@bitbucket.org.insteadOf=git://bitbucket.org -c url.https://u:p@bitbucket.org.insteadOf=https://bitbucket.org -c url.https://u:p@github.com/.insteadOf=git@github.com: -c url.https://u:p@github.com.insteadOf=git://github.com -c url.https://u:p@github.com.insteadOf=https://github.com -c url.https://u:p@gitlab.com/.insteadOf=git@gitlab.com: -c url.https://u:p@gitlab.com.insteadOf=git://gitlab.com -c url.https://u:p@gitlab.com.insteadOf=https://gitlab.com -c url.https://u:p@codeberg.org/.insteadOf=git@codeberg.org: -c url.https://u:p@codeberg.org.insteadOf=git://codeberg.org -c url.https://u:p@codeberg.org.insteadOf=https://codeberg.org clone -- https://github.com/ibbaa/keepitup.git build/net.ibbaa.keepitup
+2026-12-24T21:20:21.667803Z 01E Cloning into 'build/net.ibbaa.keepitup'...
+2026-12-24T21:20:23.870872Z 01E 2026-12-24 21:20:23,870 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:23.870879Z 01E 2026-12-24 21:20:23,870 DEBUG: > git rev-parse --show-toplevel
+2026-12-24T21:20:24.072629Z 01E 2026-12-24 21:20:24,072 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:24.072635Z 01E 2026-12-24 21:20:24,072 DEBUG: > git checkout -f 5e0c0d515977c4152bd6c1250b7c4480740b4ee4
+2026-12-24T21:20:24.374547Z 01E 2026-12-24 21:20:24,373 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:24.374553Z 01E 2026-12-24 21:20:24,374 DEBUG: > git clean -dffx
+2026-12-24T21:20:24.475907Z 01E 2026-12-24 21:20:24,475 INFO: commit: 5e0c0d515977c4152bd6c1250b7c4480740b4ee4 (SHA1: 5e0c0d515977c4152bd6c1250b7c4480740b4ee4)
+2026-12-24T21:20:24.476035Z 01E 2026-12-24 21:20:24,475 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:24.476052Z 01E 2026-12-24 21:20:24,475 DEBUG: > git rev-parse --show-toplevel
+2026-12-24T21:20:24.677886Z 01E 2026-12-24 21:20:24,677 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:24.677891Z 01E 2026-12-24 21:20:24,677 DEBUG: > git submodule deinit --all --force
+2026-12-24T21:20:24.779126Z 01O Set up srclibs:
+2026-12-24T21:20:24.779130Z 01O []
+2026-12-24T21:20:24.819645Z 01E ++ rm /home/vagrant/fdroiddata /home/vagrant/.gitconfig
+2026-12-24T21:20:24.821452Z 01E ++ unset CI
+2026-12-24T21:20:24.821453Z 01E ++ sudo --preserve-env --user vagrant env PATH=/home/vagrant/fdroidserver:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/opt/android-sdk/tools:/opt/android-sdk/platform-tools env PYTHONPATH=/home/vagrant/fdroidserver:/home/vagrant/fdroidserver/examples env PYTHONUNBUFFERED=true env TERM=dumb env HOME=/home/vagrant fdroid build --verbose --test --refresh-scanner --on-server --no-tarball net.ibbaa.keepitup:25
+2026-12-24T21:20:25.141923Z 01E 2026-12-24 21:20:25,141 INFO: Creating log directory
+2026-12-24T21:20:25.224914Z 01E 2026-12-24 21:20:25,224 DEBUG: Getting git vcs interface for https://github.com/ibbaa/keepitup.git
+2026-12-24T21:20:25.224919Z 01E 2026-12-24 21:20:25,224 DEBUG: Checking net.ibbaa.keepitup:25
+2026-12-24T21:20:25.225395Z 01E 2026-12-24 21:20:25,224 INFO: Building net.ibbaa.keepitup:25
+2026-12-24T21:20:25.227308Z 01E 2026-12-24 21:20:25,227 DEBUG: Popen(['git', 'log', '-n', '1', '--pretty=%ct'], cwd=/home/vagrant/build/net.ibbaa.keepitup, stdin=None, shell=False, universal_newlines=False)
+2026-12-24T21:20:25.229564Z 01E 2026-12-24 21:20:25,229 DEBUG: > sudo passwd --lock root
+2026-12-24T21:20:25.330657Z 01E passwd: password changed.
+2026-12-24T21:20:25.431203Z 01E 2026-12-24 21:20:25,430 DEBUG: > sudo SUDO_FORCE_REMOVE=yes dpkg --purge sudo
+2026-12-24T21:20:25.532236Z 01E (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:20:25.532242Z 01E Removing sudo (1.9.16p2-3+deb13u9) ...
+2026-12-24T21:20:25.532244Z 01E invoke-rc.d: could not determine current runlevel
+2026-12-24T21:20:25.532245Z 01E invoke-rc.d: policy-rc.d denied execution of stop.
+2026-12-24T21:20:25.532245Z 01E Purging configuration files for sudo (1.9.16p2-3+deb13u9) ...
+2026-12-24T21:20:25.632491Z 01E dpkg: warning: while removing sudo, directory '/etc/sudoers.d' not empty so not removed
+2026-12-24T21:20:25.632493Z 01E Processing triggers for libc-bin (2.41-12+deb13u6) ...
+2026-12-24T21:20:25.741362Z 01E 2026-12-24 21:20:25,740 INFO: Getting source for revision 5e0c0d515977c4152bd6c1250b7c4480740b4ee4
+2026-12-24T21:20:25.741425Z 01E 2026-12-24 21:20:25,741 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:25.741476Z 01E 2026-12-24 21:20:25,741 DEBUG: > git rev-parse --show-toplevel
+2026-12-24T21:20:25.943340Z 01E 2026-12-24 21:20:25,942 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:25.943344Z 01E 2026-12-24 21:20:25,942 DEBUG: > git submodule foreach --recursive git reset --hard
+2026-12-24T21:20:26.044866Z 01E 2026-12-24 21:20:26,044 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.044871Z 01E 2026-12-24 21:20:26,044 DEBUG: > git reset --hard
+2026-12-24T21:20:26.246400Z 01E 2026-12-24 21:20:26,245 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.246404Z 01E 2026-12-24 21:20:26,245 DEBUG: > git submodule foreach --recursive git clean -dffx
+2026-12-24T21:20:26.347938Z 01E 2026-12-24 21:20:26,347 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.347943Z 01E 2026-12-24 21:20:26,347 DEBUG: > git clean -dffx
+2026-12-24T21:20:26.449558Z 01E 2026-12-24 21:20:26,448 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.449564Z 01E 2026-12-24 21:20:26,449 DEBUG: > git -c core.askpass=/bin/true -c core.sshCommand=/bin/false -c url.https://.insteadOf=ssh:// -c url.https://u:p@bitbucket.org/.insteadOf=git@bitbucket.org: -c url.https://u:p@bitbucket.org.insteadOf=git://bitbucket.org -c url.https://u:p@bitbucket.org.insteadOf=https://bitbucket.org -c url.https://u:p@github.com/.insteadOf=git@github.com: -c url.https://u:p@github.com.insteadOf=git://github.com -c url.https://u:p@github.com.insteadOf=https://github.com -c url.https://u:p@gitlab.com/.insteadOf=git@gitlab.com: -c url.https://u:p@gitlab.com.insteadOf=git://gitlab.com -c url.https://u:p@gitlab.com.insteadOf=https://gitlab.com -c url.https://u:p@codeberg.org/.insteadOf=git@codeberg.org: -c url.https://u:p@codeberg.org.insteadOf=git://codeberg.org -c url.https://u:p@codeberg.org.insteadOf=https://codeberg.org fetch --prune --prune-tags --force origin
+2026-12-24T21:20:26.651274Z 01E 2026-12-24 21:20:26,650 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.651279Z 01E 2026-12-24 21:20:26,650 DEBUG: > git -c core.askpass=/bin/true -c core.sshCommand=/bin/false -c url.https://.insteadOf=ssh:// -c url.https://u:p@bitbucket.org/.insteadOf=git@bitbucket.org: -c url.https://u:p@bitbucket.org.insteadOf=git://bitbucket.org -c url.https://u:p@bitbucket.org.insteadOf=https://bitbucket.org -c url.https://u:p@github.com/.insteadOf=git@github.com: -c url.https://u:p@github.com.insteadOf=git://github.com -c url.https://u:p@github.com.insteadOf=https://github.com -c url.https://u:p@gitlab.com/.insteadOf=git@gitlab.com: -c url.https://u:p@gitlab.com.insteadOf=git://gitlab.com -c url.https://u:p@gitlab.com.insteadOf=https://gitlab.com -c url.https://u:p@codeberg.org/.insteadOf=git@codeberg.org: -c url.https://u:p@codeberg.org.insteadOf=git://codeberg.org -c url.https://u:p@codeberg.org.insteadOf=https://codeberg.org fetch --prune --tags --force origin
+2026-12-24T21:20:26.852694Z 01E 2026-12-24 21:20:26,852 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:26.852700Z 01E 2026-12-24 21:20:26,852 DEBUG: > git remote set-head origin --auto
+2026-12-24T21:20:27.154403Z 01E 2026-12-24 21:20:27,153 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:27.154406Z 01E 2026-12-24 21:20:27,153 DEBUG: > git checkout -f 5e0c0d515977c4152bd6c1250b7c4480740b4ee4
+2026-12-24T21:20:27.355922Z 01E 2026-12-24 21:20:27,355 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:27.355927Z 01E 2026-12-24 21:20:27,355 DEBUG: > git clean -dffx
+2026-12-24T21:20:27.457473Z 01E 2026-12-24 21:20:27,456 INFO: commit: 5e0c0d515977c4152bd6c1250b7c4480740b4ee4 (SHA1: 5e0c0d515977c4152bd6c1250b7c4480740b4ee4)
+2026-12-24T21:20:27.457488Z 01E 2026-12-24 21:20:27,457 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:27.457490Z 01E 2026-12-24 21:20:27,457 DEBUG: > git rev-parse --show-toplevel
+2026-12-24T21:20:27.659332Z 01E 2026-12-24 21:20:27,658 DEBUG: Directory: build/net.ibbaa.keepitup
+2026-12-24T21:20:27.659336Z 01E 2026-12-24 21:20:27,658 DEBUG: > git submodule deinit --all --force
+2026-12-24T21:20:27.760788Z 01E 2026-12-24 21:20:27,760 INFO: Creating local.properties file at build/net.ibbaa.keepitup/local.properties
+2026-12-24T21:20:27.761342Z 01E 2026-12-24 21:20:27,761 INFO: Creating local.properties file at build/net.ibbaa.keepitup/keepitupmain/local.properties
+2026-12-24T21:20:27.765852Z 01E 2026-12-24 21:20:27,765 INFO: Scanning source for common problems...
+2026-12-24T21:20:27.769547Z 01E 2026-12-24 21:20:27,769 DEBUG: scanner is configured to use signature data from: 'suss'
+2026-12-24T21:20:27.769553Z 01E 2026-12-24 21:20:27,769 DEBUG: downloading 'https://fdroid.gitlab.io/fdroid-suss/suss.json'
+2026-12-24T21:20:27.892999Z 01E 2026-12-24 21:20:27,892 DEBUG: write 'suss.json' to cache
+2026-12-24T21:20:27.893452Z 01E 2026-12-24 21:20:27,893 DEBUG: next suss.json cache update due in 23:59:59.997857
+2026-12-24T21:20:27.923299Z 01E 2026-12-24 21:20:27,922 INFO: Removing gradle-wrapper.jar at gradle/wrapper/gradle-wrapper.jar
+2026-12-24T21:20:27.967558Z 01E 2026-12-24 21:20:27,967 INFO: Building Gradle project...
+2026-12-24T21:20:27.967593Z 01E 2026-12-24 21:20:27,967 DEBUG: Directory: build/net.ibbaa.keepitup/keepitupmain
+2026-12-24T21:20:27.967594Z 01E 2026-12-24 21:20:27,967 DEBUG: > /usr/local/bin/gradlew-fdroid assembleRelease
+2026-12-24T21:20:28.068823Z 01E CACHEDIR set to /home/vagrant/.cache/gradlew-fdroid
+2026-12-24T21:20:28.168991Z 01E Update checksum from gradle-transparency-log
+2026-12-24T21:20:28.168997Z 01E Found 9.7.1 via distributionUrl
+2026-12-24T21:20:28.168999Z 01E Downloading missing gradle version 9.7.1
+2026-12-24T21:20:28.169000Z 01E Using cache directory /home/vagrant/.cache/gradlew-fdroid
+2026-12-24T21:20:30.271833Z 01E Running /home/vagrant/.cache/gradlew-fdroid/versions/9.7.1/bin/gradle assembleRelease
+2026-12-24T21:20:30.872668Z 01E
+2026-12-24T21:20:30.872671Z 01E Welcome to Gradle 9.7.1!
+2026-12-24T21:20:30.872672Z 01E
+2026-12-24T21:20:30.872672Z 01E Here are the highlights of this release:
+2026-12-24T21:20:30.872673Z 01E  - Isolated Projects graduates to incubating
+2026-12-24T21:20:30.872673Z 01E  - Broader Configuration Cache compatibility
+2026-12-24T21:20:30.872674Z 01E  - Resilient Sync helps you fix broken builds
+2026-12-24T21:20:30.872674Z 01E  - More source locations in problem reports
+2026-12-24T21:20:30.872674Z 01E
+2026-12-24T21:20:30.872675Z 01E For more details see https://docs.gradle.org/9.7.1/release-notes.html
+2026-12-24T21:20:30.872675Z 01E
+2026-12-24T21:20:30.973840Z 01E To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-24T21:20:31.978214Z 01E Daemon will be stopped at the end of the build
+2026-12-24T21:20:55.648640Z 01E
+2026-12-24T21:20:55.648646Z 01E > Configure project :keepitupmain
+2026-12-24T21:20:55.648647Z 01E WARNING: The option setting 'android.usesSdkInManifest.disallowed=false' is deprecated.
+2026-12-24T21:20:55.648648Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648649Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648650Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648650Z 01E WARNING: The option setting 'android.sdk.defaultTargetSdkToCompileSdkIfUnset=false' is deprecated.
+2026-12-24T21:20:55.648651Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648652Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648652Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648653Z 01E WARNING: The option setting 'android.enableAppCompileTimeRClass=false' is deprecated.
+2026-12-24T21:20:55.648653Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648654Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648654Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648654Z 01E WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+2026-12-24T21:20:55.648655Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648655Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648655Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648656Z 01E WARNING: The option setting 'android.r8.optimizedResourceShrinking=false' is deprecated.
+2026-12-24T21:20:55.648656Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648657Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648657Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648658Z 01E WARNING: The option setting 'android.defaults.buildfeatures.resvalues=true' is deprecated.
+2026-12-24T21:20:55.648658Z 01E The current default is 'false'.
+2026-12-24T21:20:55.648658Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648659Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648659Z 01E WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+2026-12-24T21:20:55.648660Z 01E The current default is 'true'.
+2026-12-24T21:20:55.648660Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648660Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.648661Z 01E WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+2026-12-24T21:20:55.648661Z 01E The current default is 'false'.
+2026-12-24T21:20:55.648661Z 01E It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-24T21:20:55.648662Z 01E Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.849121Z 01E WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+2026-12-24T21:20:55.849158Z 01E To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+2026-12-24T21:20:55.849159Z 01E Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.949416Z 01E WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+2026-12-24T21:20:55.949462Z 01E To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+2026-12-24T21:20:55.949463Z 01E Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.949464Z 01E WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+2026-12-24T21:20:55.949465Z 01E To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+2026-12-24T21:20:55.949466Z 01E Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:55.949467Z 01E WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+2026-12-24T21:20:55.949467Z 01E To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+2026-12-24T21:20:55.949468Z 01E Add android.sync.suppressAgpWarnings=LIBRARY_CONSTRAINTS_SHOULD_BE_DISABLED to the gradle.properties file to suppress this warning.
+2026-12-24T21:20:58.059800Z 01E Checking the license for package Android SDK Build-Tools 36 in /opt/android-sdk/licenses
+2026-12-24T21:20:58.059813Z 01E License for package Android SDK Build-Tools 36 accepted.
+2026-12-24T21:20:58.059886Z 01E Preparing "Install Android SDK Build-Tools 36 v.36.0.0".
+2026-12-24T21:20:59.361698Z 01E "Install Android SDK Build-Tools 36 v.36.0.0" ready.
+2026-12-24T21:20:59.361703Z 01E Installing Android SDK Build-Tools 36 in /opt/android-sdk/build-tools/36.0.0
+2026-12-24T21:20:59.361704Z 01E "Install Android SDK Build-Tools 36 v.36.0.0" complete.
+2026-12-24T21:20:59.461935Z 01E "Install Android SDK Build-Tools 36 v.36.0.0" finished.
+2026-12-24T21:20:59.461941Z 01E Checking the license for package Android SDK Platform 37.0 in /opt/android-sdk/licenses
+2026-12-24T21:20:59.461942Z 01E License for package Android SDK Platform 37.0 accepted.
+2026-12-24T21:20:59.461943Z 01E Preparing "Install Android SDK Platform 37.0 (revision 2)".
+2026-12-24T21:21:04.369046Z 01E "Install Android SDK Platform 37.0 (revision 2)" ready.
+2026-12-24T21:21:04.369052Z 01E Installing Android SDK Platform 37.0 in /opt/android-sdk/platforms/android-37.0
+2026-12-24T21:21:04.369054Z 01E "Install Android SDK Platform 37.0 (revision 2)" complete.
+2026-12-24T21:21:04.369055Z 01E "Install Android SDK Platform 37.0 (revision 2)" finished.
+2026-12-24T21:21:05.371100Z 01E
+2026-12-24T21:21:05.371112Z 01E > Task :keepitupmain:copyJavaSourceAssets
+2026-12-24T21:21:05.371113Z 01E > Task :keepitupmain:preBuild
+2026-12-24T21:21:05.371114Z 01E > Task :keepitupmain:preReleaseBuild
+2026-12-24T21:21:05.371114Z 01E > Task :keepitupmain:mergeReleaseJniLibFolders
+2026-12-24T21:21:12.087841Z 01E > Task :keepitupmain:mergeReleaseNativeLibs NO-SOURCE
+2026-12-24T21:21:12.087846Z 01E > Task :keepitupmain:stripReleaseDebugSymbols NO-SOURCE
+2026-12-24T21:21:12.087847Z 01E > Task :keepitupmain:extractReleaseNativeSymbolTables NO-SOURCE
+2026-12-24T21:21:12.087848Z 01E > Task :keepitupmain:mergeReleaseNativeDebugMetadata NO-SOURCE
+2026-12-24T21:21:12.187755Z 01E > Task :keepitupmain:mergeReleaseArtProfile
+2026-12-24T21:21:12.688840Z 01E > Task :keepitupmain:checkReleaseDuplicateClasses
+2026-12-24T21:21:16.899115Z 01E > Task :keepitupmain:generateReleaseBuildConfig
+2026-12-24T21:21:16.899122Z 01E > Task :keepitupmain:javaPreCompileRelease
+2026-12-24T21:21:16.999812Z 01E > Task :keepitupmain:expandReleaseL8ArtProfileWildcards
+2026-12-24T21:21:16.999899Z 01E > Task :keepitupmain:generateReleaseResValues
+2026-12-24T21:21:16.999899Z 01E > Task :keepitupmain:checkReleaseAarMetadata
+2026-12-24T21:21:17.100249Z 01E > Task :keepitupmain:mapReleaseSourceSetPaths
+2026-12-24T21:21:17.100254Z 01E > Task :keepitupmain:processReleaseNavigationResources
+2026-12-24T21:21:17.302365Z 01E > Task :keepitupmain:generateReleaseResources
+2026-12-24T21:21:17.302370Z 01E > Task :keepitupmain:compileReleaseNavigationResources
+2026-12-24T21:21:19.912756Z 01E > Task :keepitupmain:packageReleaseResources
+2026-12-24T21:21:20.012863Z 01E > Task :keepitupmain:createReleaseCompatibleScreenManifests
+2026-12-24T21:21:20.012870Z 01E > Task :keepitupmain:extractDeepLinksRelease
+2026-12-24T21:21:20.213077Z 01E > Task :keepitupmain:mergeReleaseResources
+2026-12-24T21:21:20.213099Z 01E > Task :keepitupmain:parseReleaseLocalResources
+2026-12-24T21:21:20.413390Z 01E > Task :keepitupmain:processReleaseMainManifest
+2026-12-24T21:21:20.714912Z 01E > Task :keepitupmain:processReleaseManifest
+2026-12-24T21:21:20.814281Z 01E > Task :keepitupmain:extractProguardFiles
+2026-12-24T21:21:20.814287Z 01E > Task :keepitupmain:processReleaseJavaRes NO-SOURCE
+2026-12-24T21:21:21.621609Z 01E > Task :keepitupmain:mergeReleaseStartupProfile
+2026-12-24T21:21:21.621615Z 01E > Task :keepitupmain:generateReleaseAssets UP-TO-DATE
+2026-12-24T21:21:21.621616Z 01E > Task :keepitupmain:processReleaseManifestForPackage
+2026-12-24T21:21:22.521075Z 01E > Task :keepitupmain:mergeReleaseAssets
+2026-12-24T21:21:22.521080Z 01E > Task :keepitupmain:compressReleaseAssets
+2026-12-24T21:21:22.521081Z 01E > Task :keepitupmain:mergeReleaseJavaResource
+2026-12-24T21:21:22.621245Z 01E > Task :keepitupmain:extractReleaseVersionControlInfo
+2026-12-24T21:21:22.721452Z 01E > Task :keepitupmain:collectReleaseDependencies
+2026-12-24T21:21:22.721458Z 01E > Task :keepitupmain:sdkReleaseDependencyData
+2026-12-24T21:21:22.721459Z 01E > Task :keepitupmain:writeReleaseAppMetadata
+2026-12-24T21:21:22.721460Z 01E > Task :keepitupmain:writeReleaseSigningConfigVersions
+2026-12-24T21:21:23.424198Z 01E > Task :keepitupmain:processReleaseResources
+2026-12-24T21:21:35.957545Z 01E > Task :keepitupmain:compileReleaseJavaWithJavac
+2026-12-24T21:21:35.959740Z 01E > Task :keepitupmain:mergeReleaseGeneratedProguardFiles
+2026-12-24T21:21:36.560792Z 01E > Task :keepitupmain:expandReleaseArtProfileWildcards
+2026-12-24T21:21:37.568456Z 01E > Task :keepitupmain:generateReleaseLintVitalReportModel
+2026-12-24T21:22:07.543937Z 01E > Task :keepitupmain:minifyReleaseWithR8
+2026-12-24T21:22:08.045610Z 01E > Task :keepitupmain:lintVitalAnalyzeRelease
+2026-12-24T21:22:12.052622Z 01E > Task :keepitupmain:lintVitalReportRelease
+2026-12-24T21:22:12.052629Z 01E > Task :keepitupmain:lintVitalRelease
+2026-12-24T21:22:57.579663Z 01E > Task :keepitupmain:convertShrunkResourcesToBinaryRelease
+2026-12-24T21:22:57.684530Z 01E > Task :keepitupmain:optimizeReleaseResources
+2026-12-24T21:23:08.102640Z 01E > Task :keepitupmain:l8DexDesugarLibRelease
+2026-12-24T21:23:08.201063Z 01E > Task :keepitupmain:compileReleaseArtProfile
+2026-12-24T21:23:08.602669Z 01E > Task :keepitupmain:packageRelease
+2026-12-24T21:23:08.602675Z 01E > Task :keepitupmain:createReleaseApkListingFileRedirect
+2026-12-24T21:23:08.602676Z 01E > Task :keepitupmain:assembleRelease
+2026-12-24T21:23:08.602677Z 01E
+2026-12-24T21:23:08.602677Z 01E [Incubating] Problems report is available at: file:///home/vagrant/build/net.ibbaa.keepitup/build/reports/problems/problems-report.html
+2026-12-24T21:23:08.602678Z 01E
+2026-12-24T21:23:08.602679Z 01E Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-24T21:23:08.602679Z 01E
+2026-12-24T21:23:08.602679Z 01E You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-24T21:23:08.602680Z 01E
+2026-12-24T21:23:08.602680Z 01E For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-24T21:23:08.602681Z 01E
+2026-12-24T21:23:08.602681Z 01E BUILD SUCCESSFUL in 2m 38s
+2026-12-24T21:23:08.602682Z 01E 46 actionable tasks: 46 executed
+2026-12-24T21:23:08.602682Z 01E Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
+2026-12-24T21:23:08.864451Z 01E 2026-12-24 21:23:08,864 DEBUG: Checking build/net.ibbaa.keepitup/keepitupmain/build/outputs/apk/release/keepitup-release.apk
+2026-12-24T21:23:08.869622Z 01E 2026-12-24 21:23:08,869 INFO: Successfully built net.ibbaa.keepitup:25 from 5e0c0d515977c4152bd6c1250b7c4480740b4ee4
+2026-12-24T21:23:08.874109Z 01E 2026-12-24 21:23:08,873 INFO: SHA-256 of keepitup-release.apk: ae0041be2956f559380a8da1a3c6df9b40d9081c517ca35110236ec93b7d0acc
+2026-12-24T21:23:08.876553Z 01E 2026-12-24 21:23:08,876 INFO: Created directory for storing developer supplied reference binaries: 'tmp/binaries'
+2026-12-24T21:23:08.876708Z 01E 2026-12-24 21:23:08,876 INFO: ...retrieving https://ibbaa.net/apk/keepitup/keepitup-release.apk
+2026-12-24T21:23:08.878268Z 01E 2026-12-24 21:23:08,878 DEBUG: Starting new HTTPS connection (1): ibbaa.net:443
+2026-12-24T21:23:09.295914Z 01E 2026-12-24 21:23:09,295 DEBUG: https://ibbaa.net:443 "GET /apk/keepitup/keepitup-release.apk HTTP/1.1" 200 4787522
+2026-12-24T21:23:10.498848Z 01E 2026-12-24 21:23:10,498 DEBUG: tmp/binaries/net.ibbaa.keepitup_25.binary.apk: Verifies
+2026-12-24T21:23:10.498855Z 01E Verified using v1 scheme (JAR signing): true
+2026-12-24T21:23:10.498857Z 01E Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-24T21:23:10.498858Z 01E Verified using v3 scheme (APK Signature Scheme v3): true
+2026-12-24T21:23:10.498858Z 01E Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+2026-12-24T21:23:10.498859Z 01E Verified using v4 scheme (APK Signature Scheme v4): false
+2026-12-24T21:23:10.498859Z 01E Verified for SourceStamp: false
+2026-12-24T21:23:10.498859Z 01E Number of signers: 1
+2026-12-24T21:23:10.498860Z 01E WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498861Z 01E WARNING: META-INF/version-control-info.textproto not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498861Z 01E WARNING: META-INF/androidx.activity_activity-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498862Z 01E WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498863Z 01E WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498863Z 01E WARNING: META-INF/androidx.appcompat_appcompat-resources.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498864Z 01E WARNING: META-INF/androidx.appcompat_appcompat.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498865Z 01E WARNING: META-INF/androidx.arch.core_core-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498865Z 01E WARNING: META-INF/androidx.cardview_cardview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498866Z 01E WARNING: META-INF/androidx.constraintlayout_constraintlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498867Z 01E WARNING: META-INF/androidx.coordinatorlayout_coordinatorlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498867Z 01E WARNING: META-INF/androidx.core_core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498868Z 01E WARNING: META-INF/androidx.core_core-viewtree.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498869Z 01E WARNING: META-INF/androidx.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498869Z 01E WARNING: META-INF/androidx.cursoradapter_cursoradapter.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498898Z 01E WARNING: META-INF/androidx.customview_customview-poolingcontainer.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498899Z 01E WARNING: META-INF/androidx.customview_customview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498899Z 01E WARNING: META-INF/androidx.documentfile_documentfile.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498900Z 01E WARNING: META-INF/androidx.drawerlayout_drawerlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498901Z 01E WARNING: META-INF/androidx.dynamicanimation_dynamicanimation.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498901Z 01E WARNING: META-INF/androidx.emoji2_emoji2-views-helper.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498902Z 01E WARNING: META-INF/androidx.emoji2_emoji2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498903Z 01E WARNING: META-INF/androidx.fragment_fragment-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498903Z 01E WARNING: META-INF/androidx.fragment_fragment.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498904Z 01E WARNING: META-INF/androidx.graphics_graphics-shapes.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498905Z 01E WARNING: META-INF/androidx.interpolator_interpolator.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498905Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498906Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498907Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498907Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-process.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498908Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498909Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498909Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498915Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498916Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498917Z 01E WARNING: META-INF/androidx.loader_loader.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498918Z 01E WARNING: META-INF/androidx.preference_preference.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498918Z 01E WARNING: META-INF/androidx.profileinstaller_profileinstaller.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498919Z 01E WARNING: META-INF/androidx.recyclerview_recyclerview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498920Z 01E WARNING: META-INF/androidx.savedstate_savedstate-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498920Z 01E WARNING: META-INF/androidx.savedstate_savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498921Z 01E WARNING: META-INF/androidx.slidingpanelayout_slidingpanelayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498922Z 01E WARNING: META-INF/androidx.startup_startup-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498922Z 01E WARNING: META-INF/androidx.tracing_tracing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498923Z 01E WARNING: META-INF/androidx.transition_transition.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498924Z 01E WARNING: META-INF/androidx.vectordrawable_vectordrawable-animated.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498924Z 01E WARNING: META-INF/androidx.vectordrawable_vectordrawable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498925Z 01E WARNING: META-INF/androidx.versionedparcelable_versionedparcelable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498926Z 01E WARNING: META-INF/androidx.viewpager2_viewpager2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498926Z 01E WARNING: META-INF/androidx.viewpager_viewpager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498931Z 01E WARNING: META-INF/androidx.window_window.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498932Z 01E WARNING: META-INF/androidx/annotation/annotation/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498933Z 01E WARNING: META-INF/androidx/collection/collection-ktx/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498934Z 01E WARNING: META-INF/androidx/collection/collection/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498934Z 01E WARNING: META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498935Z 01E WARNING: META-INF/com.google.android.material_material.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498936Z 01E WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498936Z 01E WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498937Z 01E WARNING: META-INF/services/java.security.Provider not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.498938Z 01E
+2026-12-24T21:23:10.948144Z 01E 2026-12-24 21:23:10,947 DEBUG: /tmp/tmpic6x3cyu/sigcp_net.ibbaa.keepitup_25.apk: Verifies
+2026-12-24T21:23:10.948154Z 01E Verified using v1 scheme (JAR signing): true
+2026-12-24T21:23:10.948155Z 01E Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-24T21:23:10.948157Z 01E Verified using v3 scheme (APK Signature Scheme v3): true
+2026-12-24T21:23:10.948158Z 01E Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+2026-12-24T21:23:10.948159Z 01E Verified using v4 scheme (APK Signature Scheme v4): false
+2026-12-24T21:23:10.948160Z 01E Verified for SourceStamp: false
+2026-12-24T21:23:10.948160Z 01E Number of signers: 1
+2026-12-24T21:23:10.948161Z 01E WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948162Z 01E WARNING: META-INF/version-control-info.textproto not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948164Z 01E WARNING: META-INF/androidx.activity_activity-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948165Z 01E WARNING: META-INF/androidx.activity_activity.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948166Z 01E WARNING: META-INF/androidx.annotation_annotation-experimental.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948201Z 01E WARNING: META-INF/androidx.appcompat_appcompat-resources.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948203Z 01E WARNING: META-INF/androidx.appcompat_appcompat.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948204Z 01E WARNING: META-INF/androidx.arch.core_core-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948205Z 01E WARNING: META-INF/androidx.cardview_cardview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948207Z 01E WARNING: META-INF/androidx.constraintlayout_constraintlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948208Z 01E WARNING: META-INF/androidx.coordinatorlayout_coordinatorlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948209Z 01E WARNING: META-INF/androidx.core_core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948210Z 01E WARNING: META-INF/androidx.core_core-viewtree.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948212Z 01E WARNING: META-INF/androidx.core_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948213Z 01E WARNING: META-INF/androidx.cursoradapter_cursoradapter.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948214Z 01E WARNING: META-INF/androidx.customview_customview-poolingcontainer.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948215Z 01E WARNING: META-INF/androidx.customview_customview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948217Z 01E WARNING: META-INF/androidx.documentfile_documentfile.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948218Z 01E WARNING: META-INF/androidx.drawerlayout_drawerlayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948219Z 01E WARNING: META-INF/androidx.dynamicanimation_dynamicanimation.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948220Z 01E WARNING: META-INF/androidx.emoji2_emoji2-views-helper.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948222Z 01E WARNING: META-INF/androidx.emoji2_emoji2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948223Z 01E WARNING: META-INF/androidx.fragment_fragment-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948231Z 01E WARNING: META-INF/androidx.fragment_fragment.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948232Z 01E WARNING: META-INF/androidx.graphics_graphics-shapes.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948234Z 01E WARNING: META-INF/androidx.interpolator_interpolator.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948235Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948236Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata-core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948238Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-livedata.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948239Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-process.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948240Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948241Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948243Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948244Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948246Z 01E WARNING: META-INF/androidx.lifecycle_lifecycle-viewmodel.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948247Z 01E WARNING: META-INF/androidx.loader_loader.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948248Z 01E WARNING: META-INF/androidx.preference_preference.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948249Z 01E WARNING: META-INF/androidx.profileinstaller_profileinstaller.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948251Z 01E WARNING: META-INF/androidx.recyclerview_recyclerview.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948252Z 01E WARNING: META-INF/androidx.savedstate_savedstate-ktx.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948259Z 01E WARNING: META-INF/androidx.savedstate_savedstate.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948260Z 01E WARNING: META-INF/androidx.slidingpanelayout_slidingpanelayout.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948261Z 01E WARNING: META-INF/androidx.startup_startup-runtime.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948263Z 01E WARNING: META-INF/androidx.tracing_tracing.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948264Z 01E WARNING: META-INF/androidx.transition_transition.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948265Z 01E WARNING: META-INF/androidx.vectordrawable_vectordrawable-animated.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948266Z 01E WARNING: META-INF/androidx.vectordrawable_vectordrawable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948268Z 01E WARNING: META-INF/androidx.versionedparcelable_versionedparcelable.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948269Z 01E WARNING: META-INF/androidx.viewpager2_viewpager2.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948270Z 01E WARNING: META-INF/androidx.viewpager_viewpager.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948271Z 01E WARNING: META-INF/androidx.window_window.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948272Z 01E WARNING: META-INF/androidx/annotation/annotation/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948273Z 01E WARNING: META-INF/androidx/collection/collection-ktx/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948275Z 01E WARNING: META-INF/androidx/collection/collection/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948276Z 01E WARNING: META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948277Z 01E WARNING: META-INF/com.google.android.material_material.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948278Z 01E WARNING: META-INF/kotlinx_coroutines_android.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948280Z 01E WARNING: META-INF/kotlinx_coroutines_core.version not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948286Z 01E WARNING: META-INF/services/java.security.Provider not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.
+2026-12-24T21:23:10.948288Z 01E
+2026-12-24T21:23:10.948288Z 01E 2026-12-24 21:23:10,947 INFO: ...successfully verified
+2026-12-24T21:23:10.948289Z 01E 2026-12-24 21:23:10,947 INFO: compared built binary to supplied reference binary successfully
+2026-12-24T21:23:10.960577Z 01E 2026-12-24 21:23:10,960 DEBUG: Using APK Signature v3
+2026-12-24T21:23:10.964318Z 01E 2026-12-24 21:23:10,964 INFO: supplied reference binary has allowed signer 8d006bf85e3d2d823939a107378358944178ed39e5ab534dbfa028f7cce1e3af
+2026-12-24T21:23:10.965233Z 01E 2026-12-24 21:23:10,964 INFO: success: net.ibbaa.keepitup
+2026-12-24T21:23:10.965235Z 01E 2026-12-24 21:23:10,965 INFO: Finished
+2026-12-24T21:23:10.965295Z 01E 2026-12-24 21:23:10,965 INFO: 1 build succeeded
+2026-12-24T21:23:10.969966Z 01E ++ apt-get install sudo
+2026-12-24T21:23:10.976300Z 01O Reading package lists...
+2026-12-24T21:23:11.569543Z 01O Building dependency tree...
+2026-12-24T21:23:11.703397Z 01O Reading state information...
+2026-12-24T21:23:11.892566Z 01O The following NEW packages will be installed:
+2026-12-24T21:23:11.892572Z 01O   sudo
+2026-12-24T21:23:12.003793Z 01O 0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+2026-12-24T21:23:12.003799Z 01O Need to get 2089 kB of archives.
+2026-12-24T21:23:12.003800Z 01O After this operation, 6882 kB of additional disk space will be used.
+2026-12-24T21:23:12.003801Z 01O Get:1 https://security.debian.org/debian-security trixie-security/main amd64 sudo amd64 1.9.16p2-3+deb13u9 [2089 kB]
+2026-12-24T21:23:12.808159Z 01O Fetched 2089 kB in 0s (12.4 MB/s)
+2026-12-24T21:23:12.835708Z 01O Selecting previously unselected package sudo.
+2026-12-24T21:23:12.849590Z 01O (Reading database ... 35554 files and directories currently installed.)
+2026-12-24T21:23:12.850486Z 01O Preparing to unpack .../sudo_1.9.16p2-3+deb13u9_amd64.deb ...
+2026-12-24T21:23:12.856738Z 01O Unpacking sudo (1.9.16p2-3+deb13u9) ...
+2026-12-24T21:23:12.963631Z 01O Setting up sudo (1.9.16p2-3+deb13u9) ...
+2026-12-24T21:23:13.009491Z 01E invoke-rc.d: could not determine current runlevel
+2026-12-24T21:23:13.012586Z 01E invoke-rc.d: policy-rc.d denied execution of start.
+2026-12-24T21:23:13.016337Z 01O Processing triggers for libc-bin (2.41-12+deb13u6) ...
+2026-12-24T21:23:13.048393Z 01O /builds/ibbaa/fdroiddata
+2026-12-24T21:23:13.048401Z 01E ++ popd
+2026-12-24T21:23:13.048402Z 01E ++ vercode=25
+2026-12-24T21:23:13.049025Z 01E +++ grep -n '^    versionCode:\ 25$' metadata/net.ibbaa.keepitup.yml
+2026-12-24T21:23:13.049027Z 01E +++ cut -f1 -d:
+2026-12-24T21:23:13.050424Z 01E ++ location=194
+2026-12-24T21:23:13.050426Z 01E ++ for file in "${appid}_${vercode}.apk"
+2026-12-24T21:23:13.050427Z 01E ++ [[ -e /builds/ibbaa/fdroiddata/tmp/net.ibbaa.keepitup_25.apk ]]
+2026-12-24T21:23:13.050428Z 01E ++ binary=binaries/net.ibbaa.keepitup_25.binary.apk
+2026-12-24T21:23:13.050429Z 01E ++ signed=signed/net.ibbaa.keepitup_25.signed.apk
+2026-12-24T21:23:13.050430Z 01E ++ [[ -e /builds/ibbaa/fdroiddata/tmp/binaries/net.ibbaa.keepitup_25.binary.apk ]]
+2026-12-24T21:23:13.050752Z 01E ++ echo '[{"location":{"path":"metadata/net.ibbaa.keepitup.yml","lines":{"begin":194}},"description":"Reproducible build APK: https://gitlab.com/ibbaa/fdroiddata/-/jobs/19298998094/artifacts/raw/tmp/binaries/net.ibbaa.keepitup_25.binary.apk","check_name":"built_apk","fingerprint":"binaries/net.ibbaa.keepitup_25.binary.apk","severity":"info"}]'
+2026-12-24T21:23:13.050754Z 01E ++ rm -rf /home/vagrant/build
+2026-12-24T21:23:13.133778Z 01E ++ rm -rf /opt/android-sdk/ndk
+2026-12-24T21:23:13.134761Z 01E ++ ./tools/build-contains-signatures.py net.ibbaa.keepitup:25
+2026-12-24T21:23:13.158628Z 01O no signatures found, skipping publish
+2026-12-24T21:23:13.162216Z 01E ++ continue
+2026-12-24T21:23:13.162220Z 01O [32;1m$ ./tools/audit-gradle.py $CHANGED;[0;m
+2026-12-24T21:23:13.162230Z 01E ++ echo '[32;1m$ ./tools/audit-gradle.py $CHANGED;[0;m'
+2026-12-24T21:23:13.162454Z 01E ++ ./tools/audit-gradle.py net.ibbaa.keepitup
+2026-12-24T21:23:13.183171Z 01O [32;1m$ apt-get install jq[0;m
+2026-12-24T21:23:13.183176Z 01E ++ echo '[32;1m$ apt-get install jq[0;m'
+2026-12-24T21:23:13.183177Z 01E ++ apt-get install jq
+2026-12-24T21:23:13.189269Z 01O Reading package lists...
+2026-12-24T21:23:13.779390Z 01O Building dependency tree...
+2026-12-24T21:23:13.916599Z 01O Reading state information...
+2026-12-24T21:23:14.089270Z 01O The following additional packages will be installed:
+2026-12-24T21:23:14.090078Z 01O   libjq1 libonig5
+2026-12-24T21:23:14.135545Z 01O The following NEW packages will be installed:
+2026-12-24T21:23:14.136540Z 01O   jq libjq1 libonig5
+2026-12-24T21:23:14.218232Z 01O 0 upgraded, 3 newly installed, 0 to remove and 0 not upgraded.
+2026-12-24T21:23:14.218241Z 01O Need to get 436 kB of archives.
+2026-12-24T21:23:14.218242Z 01O After this operation, 1271 kB of additional disk space will be used.
+2026-12-24T21:23:14.218243Z 01O Get:1 https://deb.debian.org/debian trixie/main amd64 libonig5 amd64 6.9.9-1+b1 [189 kB]
+2026-12-24T21:23:14.259482Z 01O Get:2 https://deb.debian.org/debian trixie/main amd64 libjq1 amd64 1.7.1-6+deb13u4 [168 kB]
+2026-12-24T21:23:14.263402Z 01O Get:3 https://deb.debian.org/debian trixie/main amd64 jq amd64 1.7.1-6+deb13u4 [78.9 kB]
+2026-12-24T21:23:14.986135Z 01O Fetched 436 kB in 0s (3514 kB/s)
+2026-12-24T21:23:15.010053Z 01O Selecting previously unselected package libonig5:amd64.
+2026-12-24T21:23:15.023128Z 01O (Reading database ... 35697 files and directories currently installed.)
+2026-12-24T21:23:15.024047Z 01O Preparing to unpack .../libonig5_6.9.9-1+b1_amd64.deb ...
+2026-12-24T21:23:15.031186Z 01O Unpacking libonig5:amd64 (6.9.9-1+b1) ...
+2026-12-24T21:23:15.070400Z 01O Selecting previously unselected package libjq1:amd64.
+2026-12-24T21:23:15.072976Z 01O Preparing to unpack .../libjq1_1.7.1-6+deb13u4_amd64.deb ...
+2026-12-24T21:23:15.076281Z 01O Unpacking libjq1:amd64 (1.7.1-6+deb13u4) ...
+2026-12-24T21:23:15.110048Z 01O Selecting previously unselected package jq.
+2026-12-24T21:23:15.112642Z 01O Preparing to unpack .../jq_1.7.1-6+deb13u4_amd64.deb ...
+2026-12-24T21:23:15.115695Z 01O Unpacking jq (1.7.1-6+deb13u4) ...
+2026-12-24T21:23:15.150254Z 01O Setting up libonig5:amd64 (6.9.9-1+b1) ...
+2026-12-24T21:23:15.158419Z 01O Setting up libjq1:amd64 (1.7.1-6+deb13u4) ...
+2026-12-24T21:23:15.166230Z 01O Setting up jq (1.7.1-6+deb13u4) ...
+2026-12-24T21:23:15.174654Z 01O Processing triggers for libc-bin (2.41-12+deb13u6) ...
+2026-12-24T21:23:15.209355Z 01O [32;1m$ jq '[.[]|.[]]' --slurp $CODEQUALITY_DIR/*.json > codequality.json[0;m
+2026-12-24T21:23:15.209392Z 01E ++ echo '[32;1m$ jq '\''[.[]|.[]]'\'' --slurp $CODEQUALITY_DIR/*.json > codequality.json[0;m'
+2026-12-24T21:23:15.209414Z 01E ++ jq '[.[]|.[]]' --slurp /root/codequality/net.ibbaa.keepitup_25.binary.apk.json
+2026-12-24T21:23:15.395775Z 00O section_end:1798147395:step_script
+[0K
+2026-12-24T21:23:15.446371Z 00O+section_start:1798147395:archive_cache
+[0K
+2026-12-24T21:23:15.446380Z 00O+[0K[36;1mSaving cache for successful job[0;m[0;m
+2026-12-24T21:23:15.668334Z 01O [32;1mCreating cache fdroid build-protected...[0;m
+2026-12-24T21:23:15.720827Z 01E [0;33mWARNING: .gradle: no matching files. Ensure that the artifact path is relative to the working directory (/builds/ibbaa/fdroiddata)[0;m
+2026-12-24T21:23:15.720832Z 01E [0;33mWARNING: No files to cache.                       [0;m
+2026-12-24T21:23:15.722319Z 01O [32;1mCreated cache[0;m
+2026-12-24T21:23:15.827202Z 00O section_end:1798147395:archive_cache
+[0K
+2026-12-24T21:23:15.827411Z 00O+section_start:1798147395:upload_artifacts_on_success
+[0K
+2026-12-24T21:23:15.827415Z 00O+[0K[36;1mUploading artifacts for successful job[0;m[0;m
+2026-12-24T21:23:16.063975Z 01O [32;1mUploading artifacts...[0;m
+2026-12-24T21:23:16.113960Z 01E repo/: found 3 matching artifact files and directories[0;m
+2026-12-24T21:23:16.113968Z 01E unsigned/: found 1 matching artifact files and directories[0;m
+2026-12-24T21:23:16.113970Z 01E tmp/: found 4 matching artifact files and directories[0;m
+2026-12-24T21:23:17.003643Z 01E Uploading artifacts as "archive" to coordinator... 201 Created[0;m  correlation_id[0;m=f47a8b8512364632926bc0fbf15ba274 id[0;m=19298998094 status[0;m=201 token[0;m=76_E-N42g
+2026-12-24T21:23:17.058654Z 01O [32;1mUploading artifacts...[0;m
+2026-12-24T21:23:17.108561Z 01E codequality.json: found 1 matching artifact files and directories[0;m
+2026-12-24T21:23:17.475624Z 01E Uploading artifacts as "codequality" to coordinator... 201 Created[0;m  correlation_id[0;m=6a5b501a0e5f47a5b1eafba3b1e6344c id[0;m=19298998094 status[0;m=201 token[0;m=76_E-N42g
+2026-12-24T21:23:17.581483Z 00O section_end:1798147397:upload_artifacts_on_success
+[0K
+2026-12-24T21:23:17.581713Z 00O+section_start:1798147397:cleanup_file_variables
+[0K
+2026-12-24T21:23:17.581717Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-24T21:23:17.896189Z 00O section_end:1798147397:cleanup_file_variables
+[0K
+2026-12-24T21:23:18.481609Z 00O [32;1mJob succeeded[0;m
