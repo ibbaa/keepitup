@@ -2423,7 +2423,7 @@ public class DefaultsActivityTest extends BaseUITest {
         ActivityScenario<?> activityScenario = launchSettingsInputActivity(DefaultsActivity.class, getBypassSystemSAFBundle());
         ((DefaultsActivity) getActivity(activityScenario)).injectTimeBasedSuspensionScheduler(getTimeBasedSuspensionScheduler());
         openActionBarOverflowOrOptionsMenu(TestRegistry.getContext());
-        onView(withText("Reset")).perform(click());
+        onView(withText("Reset")).perform(clickAfterWindowSettled());
         onView(withId(R.id.cardview_activity_defaults_global_headers)).perform(scrollTo());
         onView(withId(R.id.textview_activity_defaults_global_headers_label)).check(matches(withText("HTTP Headers")));
         onView(allOf(withText("User-Agent: "), withFontSize(14), withGridLayoutRowColumnPosition(1, 0))).check(matches(isDisplayed()));
@@ -3170,7 +3170,7 @@ public class DefaultsActivityTest extends BaseUITest {
         onView(withId(R.id.switch_activity_defaults_high_prio)).perform(scrollTo());
         onView(withId(R.id.switch_activity_defaults_high_prio)).perform(click());
         openActionBarOverflowOrOptionsMenu(TestRegistry.getContext());
-        onView(withText("Reset")).perform(click());
+        onView(withText("Reset")).perform(clickAfterWindowSettled());
         onView(withText("Ping")).check(matches(isChecked()));
         onView(withId(R.id.textview_activity_defaults_address_label)).check(matches(withText("Host / URL")));
         onView(withId(R.id.textview_activity_defaults_address)).check(matches(withText("192.168.178.1")));

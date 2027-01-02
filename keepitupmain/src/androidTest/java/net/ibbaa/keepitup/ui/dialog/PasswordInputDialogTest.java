@@ -17,7 +17,6 @@
 package net.ibbaa.keepitup.ui.dialog;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
@@ -51,7 +50,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_password_input_title)).check(matches(withText("Enter password")));
         onView(withId(R.id.edittext_dialog_password_input_password)).check(matches(withText("")));
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         assertEquals("", dialog.getPassword());
         activityScenario.close();
     }
@@ -65,7 +64,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_password_input_title)).check(matches(withText("Enter password")));
         onView(withId(R.id.edittext_dialog_password_input_password)).check(matches(withText("")));
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
         assertEquals("", dialog.getPassword());
         activityScenario.close();
@@ -78,7 +77,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_password_input_title)).check(matches(withText("Enter password")));
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("12345678"));
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         assertEquals("12345678", dialog.getPassword());
         activityScenario.close();
     }
@@ -94,7 +93,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("12345678"));
         rotateScreen(activityScenario);
         assertEquals("12345678", getDialog().getPassword());
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -105,12 +104,12 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_password_input_title)).check(matches(withText("Enter password")));
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText(""));
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Password"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         assertEquals("", dialog.getPassword());
         activityScenario.close();
     }
@@ -124,13 +123,13 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText(""));
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Password"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("No value specified"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         rotateScreen(activityScenario);
         onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         assertEquals("", dialog.getPassword());
         activityScenario.close();
     }
@@ -142,12 +141,12 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
         onView(withId(R.id.textview_dialog_password_input_title)).check(matches(withText("Enter password")));
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"));
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Password"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 128"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         assertEquals("12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890", dialog.getPassword());
         activityScenario.close();
     }
@@ -161,13 +160,13 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(replaceText("12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"));
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(closeSoftKeyboard());
-        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_ok)).perform(clickAfterWindowSettled());
         assertEquals(2, getActivity(activityScenario).getSupportFragmentManager().getFragments().size());
         onView(allOf(withText("Password"), withGridLayoutPosition(1, 0))).check(matches(isDisplayed()));
         onView(allOf(withText("Maximum length: 128"), withGridLayoutPosition(1, 1))).check(matches(isDisplayed()));
         onView(withId(R.id.imageview_dialog_validator_error_ok)).perform(clickAfterWindowSettled());
         rotateScreen(activityScenario);
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         assertEquals("12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890", dialog.getPassword());
         activityScenario.close();
     }
@@ -182,7 +181,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).check(matches(withPasswordVisibility(false)));
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(togglePassword());
         onView(withId(R.id.edittext_dialog_password_input_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
@@ -200,7 +199,7 @@ public class PasswordInputDialogTest extends BaseUITest {
         onView(withId(R.id.edittext_dialog_password_input_password)).perform(togglePassword());
         rotateScreen(activityScenario);
         onView(withId(R.id.edittext_dialog_password_input_password)).check(matches(withPasswordVisibility(true)));
-        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(click());
+        onView(withId(R.id.imageview_dialog_password_input_cancel)).perform(clickAfterWindowSettled());
         activityScenario.close();
     }
 
