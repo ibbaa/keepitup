@@ -111,7 +111,6 @@ public class PreferenceSetup {
         systemSettings.put("preferenceAskedNotificationPermission", noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         systemSettings.put("preferenceAskedLocalNetworkPermission", noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
         systemSettings.put("preferenceAlarmInfoShown", preferenceManager.getPreferenceAlarmInfoShown());
-        systemSettings.put("preferenceSAFNoticeShown", preferenceManager.getPreferenceSAFNoticeShown());
         return systemSettings;
     }
 
@@ -460,12 +459,6 @@ public class PreferenceSetup {
         } else {
             preferenceManager.removePreferenceAlarmInfoShown();
         }
-        Object safNoticeShown = systemSettings.get("preferenceSAFNoticeShown");
-        if (isValidBoolean(safNoticeShown)) {
-            preferenceManager.setPreferenceSAFNoticeShown(Boolean.parseBoolean(safNoticeShown.toString()));
-        } else {
-            preferenceManager.removePreferenceSAFNoticeShown();
-        }
     }
 
     private boolean isValidInteger(Object value, int min, int max) {
@@ -598,7 +591,6 @@ public class PreferenceSetup {
         noBackupPreferenceManager.removePreferenceAskedNotificationPermission();
         noBackupPreferenceManager.removePreferenceAskedLocalNetworkPermission();
         preferenceManager.removePreferenceAlarmInfoShown();
-        preferenceManager.removePreferenceSAFNoticeShown();
     }
 
     public void removeAllSettings() {

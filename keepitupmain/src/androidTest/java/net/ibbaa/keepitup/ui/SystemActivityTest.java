@@ -202,7 +202,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -269,7 +268,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -348,7 +346,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -419,7 +416,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -498,7 +494,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -569,7 +564,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertEquals("", getPreferenceManager().getPreferenceResolveMatchAddress());
         assertEquals(-1, getPreferenceManager().getPreferenceResolveMatchPort());
@@ -653,7 +647,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -725,7 +718,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertFalse(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertFalse(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -813,7 +805,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -882,7 +873,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -962,7 +952,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1034,7 +1023,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1113,7 +1101,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1179,7 +1166,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1258,7 +1244,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1327,7 +1312,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1406,7 +1390,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1477,7 +1460,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1556,7 +1538,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1634,7 +1615,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1727,7 +1707,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -1797,7 +1776,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -1926,7 +1904,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2027,7 +2004,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -2104,7 +2080,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2233,7 +2208,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2361,7 +2335,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -2439,7 +2412,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2570,7 +2542,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2672,7 +2643,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -2757,7 +2727,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2888,7 +2857,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -2981,7 +2949,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -3053,7 +3020,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3184,7 +3150,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3286,7 +3251,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -3365,7 +3329,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3499,7 +3462,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3627,7 +3589,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -3701,7 +3662,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3832,7 +3792,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -3934,7 +3893,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -4015,7 +3973,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4149,7 +4106,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4241,7 +4197,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -4321,7 +4276,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4413,7 +4367,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -4499,7 +4452,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4591,7 +4543,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -4667,7 +4618,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4797,7 +4747,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -4889,7 +4838,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -4975,7 +4923,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5102,7 +5049,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5182,7 +5128,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -5253,7 +5198,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5333,7 +5277,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -5408,7 +5351,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5600,7 +5542,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -5687,7 +5628,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertFalse(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertFalse(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5766,7 +5706,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -5853,7 +5792,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertFalse(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertFalse(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -5932,7 +5870,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -6021,7 +5958,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertFalse(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertFalse(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -6100,7 +6036,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -6191,7 +6126,6 @@ public class SystemActivityTest extends BaseUITest {
         assertFalse(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertFalse(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertFalse(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertFalse(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertFalse(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertFalse(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -6284,7 +6218,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -6426,7 +6359,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -6521,7 +6453,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -6665,7 +6596,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -6760,7 +6690,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -6906,7 +6835,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -7001,7 +6929,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -7150,7 +7077,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -7267,7 +7193,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -7339,7 +7264,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -7419,7 +7343,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -7491,7 +7414,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());
@@ -7571,7 +7493,6 @@ public class SystemActivityTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         getPreferenceManager().setPreferenceResolveMatchAddress("10.0.0.1");
         getPreferenceManager().setPreferenceResolveMatchPort(789);
@@ -7644,7 +7565,6 @@ public class SystemActivityTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
         assertTrue(getPreferenceManager().getPreferenceFileLoggerEnabled());
         assertTrue(getPreferenceManager().getPreferenceFileDumpEnabled());

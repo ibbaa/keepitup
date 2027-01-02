@@ -473,7 +473,6 @@ public class JSONSystemSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         SystemSetupResult result = setup.exportData();
         JSONObject jsonData = new JSONObject(result.data());
@@ -528,7 +527,6 @@ public class JSONSystemSetupTest {
         assertTrue(systemSettingsData.getBoolean("preferenceAlarmOnHighPrio"));
         assertTrue(systemSettingsData.getBoolean("preferenceAskedNotificationPermission"));
         assertTrue(systemSettingsData.getBoolean("preferenceAskedLocalNetworkPermission"));
-        assertTrue(systemSettingsData.getBoolean("preferenceSAFNoticeShown"));
         assertTrue(systemSettingsData.getBoolean("preferenceAlarmInfoShown"));
     }
 
@@ -1648,7 +1646,6 @@ public class JSONSystemSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         SystemSetupResult exportResult = setup.exportData();
         preferenceManager.removeAllPreferences();
@@ -1701,7 +1698,6 @@ public class JSONSystemSetupTest {
         assertTrue(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertTrue(preferenceManager.getPreferenceSAFNoticeShown());
         assertTrue(preferenceManager.getPreferenceAlarmInfoShown());
     }
 

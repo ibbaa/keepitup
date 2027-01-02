@@ -154,7 +154,6 @@ public class ImportTaskTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         JSONSystemSetup setup = new JSONSystemSetup(TestRegistry.getContext());
         SystemSetupResult result = setup.exportData();
@@ -295,7 +294,6 @@ public class ImportTaskTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
     }
 
@@ -369,7 +367,6 @@ public class ImportTaskTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         JSONSystemSetup setup = new JSONSystemSetup(TestRegistry.getContext(), true);
         SystemSetupResult result = setup.exportData();
@@ -506,7 +503,6 @@ public class ImportTaskTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
     }
 
@@ -580,7 +576,6 @@ public class ImportTaskTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         JSONSystemSetup setup = new JSONSystemSetup(TestRegistry.getContext(), true);
         SystemSetupResult result = setup.exportData();
@@ -722,7 +717,6 @@ public class ImportTaskTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
     }
 
@@ -811,7 +805,6 @@ public class ImportTaskTest extends BaseUITest {
         getPreferenceManager().setPreferenceAlarmOnHighPrio(true);
         getNoBackupPreferenceManager().setPreferenceAskedNotificationPermission(true);
         getNoBackupPreferenceManager().setPreferenceAskedLocalNetworkPermission(true);
-        getPreferenceManager().setPreferenceSAFNoticeShown(true);
         getPreferenceManager().setPreferenceAlarmInfoShown(true);
         File folder = getFileManager().getExternalRootDirectory(0);
         FileOutputStream stream = new FileOutputStream(new File(folder, "test.json"));
@@ -874,7 +867,6 @@ public class ImportTaskTest extends BaseUITest {
         assertTrue(getPreferenceManager().getPreferenceAlarmOnHighPrio());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedNotificationPermission());
         assertTrue(getNoBackupPreferenceManager().getPreferenceAskedLocalNetworkPermission());
-        assertTrue(getPreferenceManager().getPreferenceSAFNoticeShown());
         assertTrue(getPreferenceManager().getPreferenceAlarmInfoShown());
     }
 

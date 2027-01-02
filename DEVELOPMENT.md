@@ -105,8 +105,9 @@ Signer #1 public key SHA-1 digest: d8eeb46370f1ff2f0548d075319e07e90763117e
 Signer #1 public key MD5 digest: 0020b7336f5edb8b3a82d62d7c239842
 ```
 
-Note that the GitHub releases are signed with a different key than the
-F-Droid version. Both are legitimate distributions of the same app.
+Starting with version 2.0.0, the F-Droid version is built reproducibly and signed
+with the same key as the GitHub releases. Older F-Droid versions are signed with a
+different key managed by F-Droid.
 
 ## Security
 

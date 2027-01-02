@@ -26,3 +26,4 @@ versionCode;dbVersion;version
 24;9;1.13.0
 25;9;1.13.1
 26;9;1.14.0
+27;9;2.0.0

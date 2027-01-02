@@ -4,35 +4,18 @@
 
 It periodically checks the availability and reachability of network services via Ping, TCP Connect, HTTP/HTTPS Download, and SNMP. Each check is logged with its result and duration, and notifications can be sent on failure or on status changes.
 
-## ⚠️ Upcoming signing key change for F-Droid users
+## ⚠️ Signing key change for F-Droid users
 
-Starting with the next version after 1.14.0, the F-Droid version of <i>Keep it up</i> will be built
-reproducibly and signed with the same key as the GitHub releases. This means
-that F-Droid will not be able to update an existing installation from F-Droid.
-You will have to uninstall the app and install the new version again, which
-deletes all tasks, logs and settings. The reason for this are the new 
-Google Developer Verification requirements. It is necessary to use a signing key directly 
-controlled by the original developer rather than an F-Droid-managed key.
+Starting with version 2.0.0, the F-Droid version of <i>Keep it up</i> is built
+reproducibly and signed with the same key as the GitHub releases. F-Droid cannot
+update installations of version 1.14.0 or older that were installed from F-Droid.
+The app has to be uninstalled and installed again, which deletes all tasks, logs
+and settings. Installations from GitHub are not affected.
 
-**Not affected:** installations from GitHub.
-
-Version 1.14.0 is a preparation release. Nothing changes yet, but please
-export your configuration now, so you can restore it after reinstalling:
-
-1. Open the **System** settings and enable **Allow arbitrary file location**
-   (if not already enabled).
-2. Select **Export configuration** and save the file to a folder of your choice
-   outside the app's own storage (e.g. Documents or Download). Use the encrypted
-   export to include passwords and other credentials; an unencrypted export
-   excludes them.
-3. After installing the new version, select **Import configuration** and choose
-   the exported file.
-
-After the import, the app asks again for permission to access the log and
-download folders, if these features are enabled.
-
-On Android 7 to 9, the internal storage may be hidden in the file picker.
-Select **Show internal storage** from the picker's menu to make it visible.
+To keep your configuration, export it before uninstalling (**System** settings,
+**Allow arbitrary file location** enabled) to a folder outside the app's own storage
+and import it into the new version. Use the encrypted export to include passwords
+and other credentials.
 
 ---
 
@@ -76,9 +59,8 @@ height="80">](https://f-droid.org/packages/net.ibbaa.keepitup)
 From F-Droid the app will be updated automatically.
 
 The app can also be downloaded from the [releases page](https://github.com/ibbaa/keepitup/releases) on
-GitHub. Please note that the GitHub version is signed with a different key
-than the F-Droid version. You cannot install one version while the other is
-already installed — you have to uninstall the existing version first.
+GitHub. Starting with version 2.0.0, the F-Droid and GitHub versions are identical
+and signed with the same key, so they can be updated interchangeably.
 
 ## Documentation
 

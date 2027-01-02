@@ -438,7 +438,6 @@ public class PreferenceSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         Map<String, ?> systemSettings = new HashMap<>();
         setup.importSystemSettings(systemSettings);
@@ -453,7 +452,6 @@ public class PreferenceSetupTest {
         assertFalse(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertFalse(preferenceManager.getPreferenceSAFNoticeShown());
         assertFalse(preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -472,7 +470,6 @@ public class PreferenceSetupTest {
         systemSettings.put("preferenceAlarmOnHighPrio", true);
         systemSettings.put("preferenceAskedNotificationPermission", true);
         systemSettings.put("preferenceAskedLocalNetworkPermission", true);
-        systemSettings.put("preferenceSAFNoticeShown", true);
         systemSettings.put("preferenceAlarmInfoShown", true);
         setup.importSystemSettings(systemSettings);
         assertEquals("folderImport", preferenceManager.getPreferenceImportFolder());
@@ -486,7 +483,6 @@ public class PreferenceSetupTest {
         assertTrue(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertTrue(preferenceManager.getPreferenceSAFNoticeShown());
         assertTrue(preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -505,7 +501,6 @@ public class PreferenceSetupTest {
         systemSettings.put("preferenceAlarmOnHighPrio", "true");
         systemSettings.put("preferenceAskedNotificationPermission", "true");
         systemSettings.put("preferenceAskedLocalNetworkPermission", "true");
-        systemSettings.put("preferenceSAFNoticeShown", "true");
         systemSettings.put("preferenceAlarmInfoShown", "true");
         setup.importSystemSettings(systemSettings);
         assertEquals("folderImport", preferenceManager.getPreferenceImportFolder());
@@ -519,7 +514,6 @@ public class PreferenceSetupTest {
         assertTrue(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertTrue(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertTrue(preferenceManager.getPreferenceSAFNoticeShown());
         assertTrue(preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -538,7 +532,6 @@ public class PreferenceSetupTest {
         systemSettings.put("preferenceAlarmOnHighPrio", null);
         systemSettings.put("preferenceAskedNotificationPermission", null);
         systemSettings.put("preferenceAskedLocalNetworkPermission", null);
-        systemSettings.put("preferenceSAFNoticeShown", null);
         systemSettings.put("preferenceAlarmInfoShown", null);
         setup.importSystemSettings(systemSettings);
         assertEquals("config", preferenceManager.getPreferenceImportFolder());
@@ -552,7 +545,6 @@ public class PreferenceSetupTest {
         assertFalse(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertFalse(preferenceManager.getPreferenceSAFNoticeShown());
         assertFalse(preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -742,7 +734,6 @@ public class PreferenceSetupTest {
         assertEquals(systemSettings.get("preferenceAlarmOnHighPrio"), preferenceManager.getPreferenceAlarmOnHighPrio());
         assertEquals(systemSettings.get("preferenceAskedNotificationPermission"), noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertEquals(systemSettings.get("preferenceAskedLocalNetworkPermission"), noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertEquals(systemSettings.get("preferenceSAFNoticeShown"), preferenceManager.getPreferenceSAFNoticeShown());
         assertEquals(systemSettings.get("preferenceAlarmInfoShown"), preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -759,7 +750,6 @@ public class PreferenceSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         Map<String, ?> systemSettings = setup.exportSystemSettings();
         assertEquals("folderImport", preferenceManager.getPreferenceImportFolder());
@@ -784,7 +774,6 @@ public class PreferenceSetupTest {
         assertEquals(systemSettings.get("preferenceAlarmOnHighPrio"), preferenceManager.getPreferenceAlarmOnHighPrio());
         assertEquals(systemSettings.get("preferenceAskedNotificationPermission"), noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertEquals(systemSettings.get("preferenceAskedLocalNetworkPermission"), noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertEquals(systemSettings.get("preferenceSAFNoticeShown"), preferenceManager.getPreferenceSAFNoticeShown());
         assertEquals(systemSettings.get("preferenceAlarmInfoShown"), preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -911,7 +900,6 @@ public class PreferenceSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         Map<String, ?> systemSettings = setup.exportSystemSettings();
         setup.importSystemSettings(systemSettings);
@@ -937,7 +925,6 @@ public class PreferenceSetupTest {
         assertEquals(systemSettings.get("preferenceAlarmOnHighPrio"), preferenceManager.getPreferenceAlarmOnHighPrio());
         assertEquals(systemSettings.get("preferenceAskedNotificationPermission"), noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertEquals(systemSettings.get("preferenceAskedLocalNetworkPermission"), noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertEquals(systemSettings.get("preferenceSAFNoticeShown"), preferenceManager.getPreferenceSAFNoticeShown());
         assertEquals(systemSettings.get("preferenceAlarmInfoShown"), preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -1069,7 +1056,6 @@ public class PreferenceSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         setup.removeSystemSettings();
         assertEquals("config", preferenceManager.getPreferenceImportFolder());
@@ -1083,7 +1069,6 @@ public class PreferenceSetupTest {
         assertFalse(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertFalse(preferenceManager.getPreferenceSAFNoticeShown());
         assertFalse(preferenceManager.getPreferenceAlarmInfoShown());
     }
 
@@ -1138,7 +1123,6 @@ public class PreferenceSetupTest {
         preferenceManager.setPreferenceAlarmOnHighPrio(true);
         noBackupPreferenceManager.setPreferenceAskedNotificationPermission(true);
         noBackupPreferenceManager.setPreferenceAskedLocalNetworkPermission(true);
-        preferenceManager.setPreferenceSAFNoticeShown(true);
         preferenceManager.setPreferenceAlarmInfoShown(true);
         setup.removeAllSettings();
         assertFalse(preferenceManager.getPreferenceNotificationInactiveNetwork());
@@ -1190,7 +1174,6 @@ public class PreferenceSetupTest {
         assertFalse(preferenceManager.getPreferenceAlarmOnHighPrio());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedNotificationPermission());
         assertFalse(noBackupPreferenceManager.getPreferenceAskedLocalNetworkPermission());
-        assertFalse(preferenceManager.getPreferenceSAFNoticeShown());
         assertFalse(preferenceManager.getPreferenceAlarmInfoShown());
     }
 }

@@ -19,7 +19,6 @@ package net.ibbaa.keepitup.ui;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -81,7 +80,6 @@ import net.ibbaa.keepitup.ui.validation.NetworkTaskNameFieldValidator;
 import net.ibbaa.keepitup.util.BundleUtil;
 import net.ibbaa.keepitup.util.CollectionUtil;
 import net.ibbaa.keepitup.util.HTTPUtil;
-import net.ibbaa.keepitup.util.SignatureUtil;
 import net.ibbaa.keepitup.util.StringUtil;
 import net.ibbaa.keepitup.util.ThreadUtil;
 import net.ibbaa.keepitup.util.UIUtil;
@@ -97,10 +95,6 @@ import java.util.concurrent.TimeUnit;
 
 public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements SettingsInputSupport, AlarmPermissionSupport, PermissionRequestSupport, MessageSupport {
 
-    private enum Message {
-        SAFNOTICE,
-    }
-
     private static final Equality<Header> HEADER_TECHNICAL_EQUALITY = Header::isTechnicallyEqual;
     private static final Equality<Resolve> RESOLVE_TECHNICAL_EQUALITY = Resolve::isTechnicallyEqual;
     private static final Equality<SNMPItem> SNMPITEM_TECHNICAL_EQUALITY = SNMPItem::isTechnicallyEqual;
@@ -111,10 +105,6 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
     private boolean credentialInfoDialogShown;
     private boolean folderPermissionNotificationSent;
     private boolean notificationPermissionRequestPending;
-
-    public static String getBypassSystemSAFKey() {
-        return NetworkTaskMainActivity.class.getSimpleName() + ".BypassSystemSAF";
-    }
 
     public void injectPermissionManager(IPermissionManager permissionManager) {
         this.permissionManager = permissionManager;
@@ -151,7 +141,6 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
         startForegroundServiceDelayed();
         checkInvalidCredentials();
         checkPermissions();
-        handleSAFNotice();
     }
 
     private void initDragAndDrop() {
@@ -405,51 +394,6 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
             showAlarmPermissionDialog();
         }
         checkSAFPermissions();
-    }
-
-    private void handleSAFNotice() {
-        Log.d(NetworkTaskMainActivity.class.getName(), "handleSAFNotice");
-        boolean bypassSystemSAF = BundleUtil.booleanFromBundle(getBypassSystemSAFKey(), getIntent().getExtras());
-        if (bypassSystemSAF) {
-            Log.d(NetworkTaskMainActivity.class.getName(), "SAF bypassed. Not showing dialog.");
-            return;
-        }
-        PreferenceManager preferenceManager = new PreferenceManager(this);
-        if (preferenceManager.getPreferenceSAFNoticeShown()) {
-            Log.d(NetworkTaskMainActivity.class.getName(), "SAF notice already shown. Not showing dialog.");
-            return;
-        }
-        if (SignatureUtil.isSignedWithGitHubKey(this)) {
-            Log.d(NetworkTaskMainActivity.class.getName(), "App is signed with GitHub key and not affected. Not showing dialog.");
-            return;
-        }
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        String tag = GeneralMessageDialog.class.getName();
-        if (fragmentManager.findFragmentByTag(tag) == null) {
-            String message;
-            if (preferenceManager.getPreferenceAllowArbitraryFileLocation()) {
-                message = getResources().getString(R.string.text_dialog_general_message_saf_notice_message_enabled);
-            } else {
-                message = getResources().getString(R.string.text_dialog_general_message_saf_notice_message_disabled);
-            }
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                message = message + "\n\n" + getResources().getString(R.string.text_dialog_general_message_saf_notice_message_internal_storage);
-            }
-            showMessageDialog(getResources().getString(R.string.text_dialog_general_message_saf_notice_title), message, Typeface.NORMAL, Message.SAFNOTICE.name(), true);
-        }
-    }
-
-    @SuppressWarnings("unused")
-    private boolean canSAFBeEnabledInBackground() {
-        Log.d(NetworkTaskMainActivity.class.getName(), "canSAFBeEnabledInBackground");
-        PreferenceManager preferenceManager = new PreferenceManager(this);
-        boolean allowArbitraryFileLocationKeyPresent = preferenceManager.isPreferenceValueConfigured(getResources().getString(R.string.allow_arbitrary_file_location_key));
-        boolean downloadExternalStorageEnabled = preferenceManager.getPreferenceDownloadExternalStorage();
-        boolean logFileEnabled = preferenceManager.getPreferenceLogFile();
-        Log.d(NetworkTaskMainActivity.class.getName(), "allowArbitraryFileLocationKeyPresent is " + allowArbitraryFileLocationKeyPresent);
-        Log.d(NetworkTaskMainActivity.class.getName(), "downloadExternalStorageEnabled is " + downloadExternalStorageEnabled);
-        Log.d(NetworkTaskMainActivity.class.getName(), "logFileEnabled is " + logFileEnabled);
-        return !allowArbitraryFileLocationKeyPresent && !downloadExternalStorageEnabled && !logFileEnabled;
     }
 
     private boolean checkNotificationPermission() {
@@ -980,13 +924,7 @@ public class NetworkTaskMainActivity extends RecyclerViewBaseActivity implements
     @Override
     public void onMessageDialogOkClicked(GeneralMessageDialog messageDialog) {
         Log.d(NetworkTaskMainActivity.class.getName(), "onMessageDialogOkClicked");
-        String extraData = messageDialog.getExtraData();
-        Log.d(NetworkTaskMainActivity.class.getName(), "onMessageDialogOkClicked, extraData is " + extraData);
         messageDialog.dismiss();
-        if (Message.SAFNOTICE.name().equals(extraData)) {
-            PreferenceManager preferenceManager = new PreferenceManager(this);
-            preferenceManager.setPreferenceSAFNoticeShown(messageDialog.isDoNotShowAgain());
-        }
     }
 
     public static String getNetworkTaskKey() {

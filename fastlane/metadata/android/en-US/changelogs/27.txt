@@ -1,0 +1,2 @@
+* IMPORTANT for F-Droid users: this version is signed with a new key. F-Droid cannot update existing installations. Export your configuration, uninstall the app, install it again and import the configuration (see README)
+* F-Droid and GitHub versions are now identical (reproducible build) and signed with the same key
